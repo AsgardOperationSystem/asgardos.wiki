@@ -7,6 +7,8 @@ everything is off on a fresh install. Bluetooth is on the same page: see [Blueto
 
 ## The Network page
 
+<a href="images/settings-network.jpg"><img src="images/settings-network.jpg" width="640" alt="Settings > Hardware > Network"></a>
+
 | Row | What it does |
 |---|---|
 | **Wi-Fi** | Turn Wi-Fi on or off, scan, join a network |
@@ -109,6 +111,8 @@ A tunnel you leave on comes back after a restart. Select it again to turn it off
 but keeps its `.conf`, so you can import it again.
 
 ## How to name the Thor
+
+<a href="images/keyboard.jpg"><img src="images/keyboard.jpg" width="640" alt="The on-screen keyboard, naming the Thor"></a>
 
 Settings > General > **Device name**. It's the Thor's name on your network and in Tailscale, and it applies after a
 restart. A fresh install is called `SM8550`. You can also set it with `system.hostname` in [asgard.yml](Asgard-yml).

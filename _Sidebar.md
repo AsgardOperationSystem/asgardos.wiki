@@ -1,6 +1,7 @@
 **[Asgard OS wiki](Home)**
 
 **Getting started**
+- [Install from stock Android](Install-From-Android)
 - [Install](Install)
 - [First boot](First-Boot)
 - [asgard.yml](Asgard-yml)

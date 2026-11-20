@@ -4,6 +4,8 @@ Asgard Home builds your library from the game files on the Thor. Each console ha
 
 ## How to add games
 
+<a href="images/home-games.jpg"><img src="images/home-games.jpg" width="560" alt="A console's games, with scraped box art"></a>
+
 1. Copy each game into its console's folder under `/storage/roms/` (for example `/storage/roms/gba/` or `/storage/roms/switch/`). See [Storage and Files](Storage-and-Files) for ways to copy files: Samba over the network, a USB connection, or the Files tool on the Thor.
 2. If the game doesn't show up, open **Settings → Library → Rescan library**.
 
@@ -66,6 +68,8 @@ Run **Rescan library** afterwards.
 
 ## The game actions menu
 
+<a href="images/game-menu.jpg"><img src="images/game-menu.jpg" width="640" alt="The game actions menu"></a>
+
 Press **−** on a game:
 
 | Item | What it does |
@@ -78,6 +82,8 @@ Press **−** on a game:
 **+** on a game also opens **Game settings** directly.
 
 ## Tools, ports and PC apps
+
+<a href="images/files.jpg"><img src="images/files.jpg" width="560" alt="The Files tool in Tools"></a>
 
 These appear as consoles beside your games.
 

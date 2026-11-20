@@ -42,6 +42,8 @@ A value you change on the Thor later always wins over the file.
 
 ## The Trophies tab
 
+<a href="images/thor-trophies.jpg"><img src="images/thor-trophies.jpg" width="720" alt="The Trophies tab"></a>
+
 Press **RB** twice in Home (or tap the trophy icon in the dock) to open **Trophies**.
 
 - Each tile is a game from your library that has achievements, with how many you've earned (for example `12/40`).
@@ -61,6 +63,8 @@ If the tab is empty, it says why:
 | No games with RetroAchievements found | None of your games has an achievement set, or none was recognised. |
 
 ## Achievement settings
+
+<a href="images/settings-achievements.jpg"><img src="images/settings-achievements.jpg" width="640" alt="Settings > Achievements"></a>
 
 All in **Settings → Achievements**. Each is on or off.
 

@@ -10,6 +10,8 @@ doesn't list on their own.
 
 ## How to open Settings
 
+<a href="images/settings-general.jpg"><img src="images/settings-general.jpg" width="640" alt="Settings, General page"></a>
+
 - Press **Start (+)** anywhere in Asgard Home, except inside a game list.
 - Inside a game list, **Start (+)** opens that game's own settings instead (see
   [Emulator and game settings](Emulator-and-Game-Settings)).
@@ -46,6 +48,8 @@ and anything that forgets or resets something ask you to confirm first.
 
 ## Appearance
 
+<a href="images/settings-appearance.jpg"><img src="images/settings-appearance.jpg" width="640" alt="Settings > Appearance"></a>
+
 | Row | What it does |
 |---|---|
 | Accent colour | Aurora, Sunset, Mint or Gold: the selection glow and highlights. |
@@ -72,9 +76,13 @@ Details: [RetroAchievements](RetroAchievements).
 
 ## Hardware
 
+<a href="images/settings-hardware.jpg"><img src="images/settings-hardware.jpg" width="640" alt="Settings > Hardware"></a>
+
 Hardware holds most of the device's settings, split into pages.
 
 ### Audio
+
+<a href="images/settings-audio.jpg"><img src="images/settings-audio.jpg" width="640" alt="Settings > Hardware > Audio"></a>
 
 | Row | What it does |
 |---|---|
@@ -91,6 +99,8 @@ Details: [Audio and EQ](Audio-and-EQ).
 
 ### Display
 
+<a href="images/settings-display.jpg"><img src="images/settings-display.jpg" width="640" alt="Settings > Hardware > Display"></a>
+
 | Row | What it does |
 |---|---|
 | Separate screen brightness | Set the top and bottom screens on their own. |
@@ -104,6 +114,8 @@ Details: [Audio and EQ](Audio-and-EQ).
 Details: [Dual screens](Dual-Screens), [Hardware overrides](Hardware-Overrides).
 
 ### Performance
+
+<a href="images/settings-performance.jpg"><img src="images/settings-performance.jpg" width="640" alt="Settings > Hardware > Performance"></a>
 
 | Row | What it does |
 |---|---|
@@ -121,6 +133,8 @@ Details: [Hardware overrides](Hardware-Overrides), [Battery life](Battery-Life),
 
 ### Network
 
+<a href="images/settings-network.jpg"><img src="images/settings-network.jpg" width="640" alt="Settings > Hardware > Network"></a>
+
 | Row | What it does |
 |---|---|
 | Wi-Fi | On/off, scan, join with the on-screen keyboard, disconnect. |
@@ -134,15 +148,21 @@ Details: [Network and remote access](Network-and-Remote-Access).
 
 ### Storage 🧪
 
+<a href="images/settings-storage.jpg"><img src="images/settings-storage.jpg" width="640" alt="Settings > Hardware > Storage"></a>
+
 Free, total and used space inside and on the SD card, where the games folder is, and the system partition. See
 [Storage and files](Storage-and-Files).
 
 ### Battery
 
+<a href="images/settings-battery.jpg"><img src="images/settings-battery.jpg" width="640" alt="Settings > Hardware > Battery"></a>
+
 What used the battery since it was unplugged: the current draw, time left at this rate, the charging session, and each
 game, app, Home and sleep with its time and share. See [Battery life](Battery-Life).
 
 ### Calibration
+
+<a href="images/settings-calibration.jpg"><img src="images/settings-calibration.jpg" width="640" alt="Settings > Hardware > Calibration"></a>
 
 | Row | What it does |
 |---|---|
@@ -157,6 +177,10 @@ Details: [Calibration](Calibration).
 
 ## About 🧪
 
+<a href="images/settings-about.jpg"><img src="images/settings-about.jpg" width="640" alt="Settings > About"></a>
+
+<a href="images/settings-emulator-versions.jpg"><img src="images/settings-emulator-versions.jpg" width="640" alt="About > Emulators: every emulator and its version"></a>
+
 | Row | What it does |
 |---|---|
 | Asgard OS | Version, build and build date. |
@@ -168,6 +192,8 @@ Details: [Calibration](Calibration).
 | Debug | Sleep audit, Controller wake fix, Controller wake fix log and Sleep experiment, for tracking down battery drain in sleep. See [Troubleshooting and logs](Troubleshooting-and-Logs). |
 
 ## Power
+
+<a href="images/settings-power.jpg"><img src="images/settings-power.jpg" width="640" alt="Settings > Power"></a>
 
 | Row | What it does |
 |---|---|

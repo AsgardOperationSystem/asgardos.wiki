@@ -4,6 +4,8 @@ The Thor has two OLED screens: a 1920×1080 top screen and a 1240×1080 touch sc
 
 ## How Home uses the screens
 
+<a href="images/home-consoles.jpg"><img src="images/home-consoles.jpg" width="560" alt="Home on both screens"></a>
+
 By default the tile grid, tabs and Settings are on the top screen, and the detail card and button hints are on the bottom screen. Press **L+R** in Home to swap them; the choice is saved. See [Home Screen](Home-Screen#how-to-swap-the-screens).
 
 The [in-game menu](In-Game-Menu) and the [Thor Panel](Thor-Panel) always open on the bottom screen. The volume and brightness overlay shows on the top screen.
@@ -36,6 +38,8 @@ For RetroArch games (other than DS), the bottom screen can show save-state and b
 
 ## How to set brightness
 
+<a href="images/settings-display.jpg"><img src="images/settings-display.jpg" width="640" alt="Settings > Hardware > Display"></a>
+
 In **Settings → Hardware → Display**:
 
 - **Separate screen brightness** off (the default): one **Brightness** row sets both screens, 10-100 %.
@@ -44,6 +48,10 @@ In **Settings → Hardware → Display**:
 The [Thor Panel](Thor-Panel)'s second page has the same thing as sliders, with a lock that links or separates the two screens. The top screen reaches its full brightness range.
 
 ## Refresh rate
+
+<a href="images/settings-top-screen.jpg"><img src="images/settings-top-screen.jpg" width="640" alt="Settings > Hardware > Display > Top screen"></a>
+
+<a href="images/settings-bottom-screen.jpg"><img src="images/settings-bottom-screen.jpg" width="640" alt="Settings > Hardware > Display > Bottom screen"></a>
 
 Each screen has its own refresh rate, 60 or 120 Hz, in **Settings → Hardware → Display → Top screen / Bottom screen → Refresh rate**.
 

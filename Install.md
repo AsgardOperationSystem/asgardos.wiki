@@ -31,9 +31,10 @@ OpenABL's own instructions or [ROCKNIX's Thor page](https://rocknix.org/devices/
 - **You already run ROCKNIX on OpenABL:** nothing to do. Holding Vol- at power-on opens the OpenABL menu.
 - **You run ROCKNIX's older bootloader** (from before ROCKNIX moved to OpenABL in October 2026): it can't boot Asgard.
   Move to OpenABL first, following ROCKNIX's or OpenABL's instructions.
-- **Your Thor is stock Android:** follow OpenABL's or ROCKNIX's install steps. Whatever you follow, **back up both stock
-  ABL slots (`abl_a`, `abl_b`) first and copy the backup off the Thor.** That copy is how you get back to stock
-  later, and it's the first thing anyone helping you recover will ask for.
+- **Your Thor is stock Android:** follow [Install from stock Android](Install-From-Android), step by step, with
+  pictures. Whatever you follow, **back up both stock ABL slots (`abl_a`, `abl_b`) first and copy the backup off the
+  Thor.** That copy is how you get back to stock later, and it's the first thing anyone helping you recover will ask
+  for.
 
 Asgard is tested with OpenABL v1.2.
 

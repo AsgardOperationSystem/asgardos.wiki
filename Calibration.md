@@ -12,6 +12,8 @@ Hardware > **Calibration**.
 
 ## How to calibrate a touch screen
 
+<a href="images/settings-calibration.jpg"><img src="images/settings-calibration.jpg" width="640" alt="Settings > Hardware > Calibration"></a>
+
 1. Settings > Hardware > Calibration > **Touch screen (top)** or **Touch screen (bottom)**. Settings closes and the
    calibration screen opens.
 2. Tap the centre of each cross with a fingertip, and hold still for a moment. There are 5 targets: the four corners and

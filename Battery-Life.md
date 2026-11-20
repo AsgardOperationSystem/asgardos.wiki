@@ -20,6 +20,8 @@ Marks used here: **new** means built and tested on a computer, but not yet confi
 
 ## How to cap the CPU and GPU
 
+<a href="images/settings-performance.jpg"><img src="images/settings-performance.jpg" width="640" alt="Settings > Hardware > Performance: the menu's CPU and GPU caps and the fan"></a>
+
 The Thor has three kinds of CPU core. You can cap each kind at 25–100 % of its top clock, or switch it off.
 
 | Core type | Settings label | Cores |
@@ -105,6 +107,8 @@ If a game stutters after a change, raise the cap one step at a time.
 
 ## How to see what used the battery
 
+<a href="images/settings-battery.jpg"><img src="images/settings-battery.jpg" width="640" alt="Settings > Hardware > Battery"></a>
+
 **Settings > Hardware > Battery** ("What used it since it was unplugged") shows:
 
 - **Now:** the level, the current draw, and about how long it will last at this rate.
@@ -117,6 +121,8 @@ The battery gauge updates in coarse, delayed steps, so a short activity's figure
 cover several minutes or more.
 
 ## How the charge limit works
+
+<a href="images/settings-performance-sleep.jpg"><img src="images/settings-performance-sleep.jpg" width="640" alt="Settings > Hardware > Performance: charge limit, bypass charging, sleep mode"></a>
 
 **Settings > Hardware > Performance > Charge limit:**
 

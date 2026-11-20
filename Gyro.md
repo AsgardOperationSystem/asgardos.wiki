@@ -69,6 +69,8 @@ The gyro runs only while that game runs, and stops when it ends.
 
 ## The gyro in Asgard Home
 
+<a href="images/settings-performance.jpg"><img src="images/settings-performance.jpg" width="640" alt="Settings > Hardware > Performance, with the Gyro switch"></a>
+
 Settings > Hardware > Performance > **Gyro** turns the motion sensors on while you're in the menu. It doesn't affect
 games: they use their own Gyro setting. Leave it off unless you need it; it uses more battery.
 

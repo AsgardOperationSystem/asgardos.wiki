@@ -32,6 +32,8 @@ What a fresh install starts with, and where to change it:
 
 ## How to open Settings
 
+<a href="images/settings-general.jpg"><img src="images/settings-general.jpg" width="640" alt="Settings, General page"></a>
+
 Press **Start (+)** in Home. (With a game selected, Start opens that game's settings instead; go back to the consoles
 with B first.) A gear button beside the power button in the top bar opens Settings by touch too. That button
 is new and not yet confirmed on a Thor.
@@ -77,6 +79,8 @@ Use `setrootpass`, not `passwd`. Every boot applies the saved root password to t
 a password set with `passwd` alone is gone after a restart. Settings has no row for the password yet.
 
 ## How to set up the sticks
+
+<a href="images/settings-calibration.jpg"><img src="images/settings-calibration.jpg" width="640" alt="Settings > Hardware > Calibration"></a>
 
 A fresh install has no stick calibration: the sticks run on the driver's own range, with no dead zone. If a stick
 drifts or doesn't reach its edges, calibrate it:

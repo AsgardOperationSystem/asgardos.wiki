@@ -9,6 +9,10 @@ Asgard Home is the frontend Asgard OS boots into. Your library is shown across b
 
 ## What's on each screen
 
+<a href="images/home-consoles.jpg"><img src="images/home-consoles.jpg" width="560" alt="Home: consoles on the top screen, the console card on the bottom screen"></a>
+
+<a href="images/home-games.jpg"><img src="images/home-games.jpg" width="560" alt="Inside a console: its games on top, the game card below"></a>
+
 By default:
 
 - **Top screen (the grid):** the tab bar (dock) at the top left, the Settings (gear) and power buttons at the top right, and the tile grid below. Settings opens on this screen too.
@@ -68,6 +72,8 @@ Press **−** on anything other than a game to switch the card between art and d
 To get descriptions and art, see [Library and Games](Library-and-Games#how-to-get-art-and-details).
 
 ## The game actions menu
+
+<a href="images/game-menu.jpg"><img src="images/game-menu.jpg" width="640" alt="The game actions menu: Scrape this game, Cheats, Game settings, Details"></a>
 
 Press **−** on a game. A small menu opens with:
 

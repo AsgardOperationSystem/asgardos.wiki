@@ -39,6 +39,8 @@ Asgard re-probes the pad on its own.
 
 ## How to choose what the power button does
 
+<a href="images/settings-performance-sleep.jpg"><img src="images/settings-performance-sleep.jpg" width="640" alt="Settings > Hardware > Performance: sleep mode and radios while the screens are off"></a>
+
 **Settings > Hardware > Performance > Sleep mode** ("What the power button does"):
 
 | Choice | What it does |

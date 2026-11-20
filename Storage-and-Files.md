@@ -63,6 +63,8 @@ When Asgard itself runs from a card (see [Install](Install)), that card is Asgar
 
 ## How to check free space
 
+<a href="images/settings-storage.jpg"><img src="images/settings-storage.jpg" width="640" alt="Settings > Hardware > Storage"></a>
+
 Settings > Hardware > **Storage**. The row on the Hardware page shows free space at a glance; the page shows:
 
 | Row | What it shows |
@@ -76,6 +78,8 @@ The Storage page is new and not yet confirmed on a Thor. When Asgard runs from a
 card's storage partition, since that's where `/storage` is.
 
 ## How to use the Files tool
+
+<a href="images/files.jpg"><img src="images/files.jpg" width="560" alt="The Files tool: folders on the top screen, actions on the bottom"></a>
 
 Asgard Files copies, moves, renames and deletes files on the Thor. Open it from Home's **Tools**: **Files**. The folder
 is on the top screen; the places, what you're copying and the actions are on the bottom one. Touch works on both. Files

@@ -7,6 +7,12 @@ Settings values, and those values are never changed by an override.
 
 ## What you can override
 
+<a href="images/hardware-overrides.jpg"><img src="images/hardware-overrides.jpg" width="640" alt="Hardware overrides: CPU cores, GPU, fan, gyro, Sound EQ, Sleep"></a>
+
+<a href="images/hardware-overrides-screens.jpg"><img src="images/hardware-overrides-screens.jpg" width="640" alt="Further down: Sleep and the two screens"></a>
+
+<a href="images/hardware-overrides-bottom-screen.jpg"><img src="images/hardware-overrides-bottom-screen.jpg" width="640" alt="One screen's overrides: refresh rate, brightness and colour"></a>
+
 Open **Emulator options** > **Hardware overrides** on a console's page (Settings > Library > Consoles > *console*) or on
 a game's page (Start (+) on the game, or Select (−) > Game settings). The rows:
 

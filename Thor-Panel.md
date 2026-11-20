@@ -21,6 +21,8 @@ The top bar shows the time, the network traffic (KB/s) and the battery level, wi
 
 ## Page 1: Controls
 
+<a href="images/thor-panel-controls.jpg"><img src="images/thor-panel-controls.jpg" width="465" alt="Thor Panel, Controls page"></a>
+
 ### Status
 
 | Card | What it shows |
@@ -63,6 +65,8 @@ Select the **Fan** card and press **right** or **A** for the next mode, **left**
 There's no "off": the Thor needs some airflow under load. A fixed speed is kept across game launches. The same setting is in **Settings → Hardware → Performance → Fan**, and a game can have its own (see [Hardware Overrides](Hardware-Overrides)).
 
 ## Page 2: Sound & light
+
+<a href="images/thor-panel-sound-light.jpg"><img src="images/thor-panel-sound-light.jpg" width="465" alt="Thor Panel, Sound & light page"></a>
 
 | Row | What it does |
 |---|---|

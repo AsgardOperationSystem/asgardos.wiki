@@ -22,6 +22,8 @@ again.
 
 ## How to choose a console's emulator and core
 
+<a href="images/settings-consoles.jpg"><img src="images/settings-consoles.jpg" width="640" alt="Settings > Library > Consoles"></a>
+
 1. Open Settings > **Library** > **Consoles** (or General > **Emulator options**: it's the same list). Each console shows
    its current `emulator / core`.
 2. Pick a console.
@@ -49,6 +51,10 @@ Which emulators each console has, and which one is the default: [Supported emula
 Changes apply the next time a game starts.
 
 ## How to open a game's own settings
+
+<a href="images/game-settings.jpg"><img src="images/game-settings.jpg" width="640" alt="A game's own settings: emulator, cheats, play time, Emulator options"></a>
+
+<a href="images/game-emulator-options.jpg"><img src="images/game-emulator-options.jpg" width="640" alt="A game's Emulator options"></a>
 
 - In a game list, press **Start (+)** on the game, or
 - press **Select (−)** and choose **Game settings**.

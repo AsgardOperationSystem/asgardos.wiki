@@ -11,10 +11,14 @@ promises is in [SPEC.md](https://github.com/AsgardOperationSystem/asgardos/blob/
 > **Experimental.** Asgard is built and tested by one person on one AYN Thor Pro. Read [Install](Install) whole,
 > including its recovery section, before you start.
 
+<a href="images/home-consoles.jpg"><img src="images/home-consoles.jpg" width="440" alt="Asgard Home on both screens"></a>
+<a href="images/settings-hardware.jpg"><img src="images/settings-hardware.jpg" width="440" alt="Settings > Hardware"></a>
+
 ## Getting started
 
 | Page | What's in it |
 |---|---|
+| [Install from stock Android](Install-From-Android) | A Thor that still runs AYN's Android: back up, put OpenABL on it, go back to stock |
 | [Install](Install) | OpenABL, writing the SD card, installing to internal storage, updates, recovery |
 | [First boot](First-Boot) | What happens on a fresh card, and the first things to set up |
 | [asgard.yml](Asgard-yml) | Your Wi-Fi, logins, keys and calibration in one file, outside the image |
@@ -53,6 +57,9 @@ promises is in [SPEC.md](https://github.com/AsgardOperationSystem/asgardos/blob/
 | [Audio and EQ](Audio-and-EQ) | Outputs, volume, speaker and headphone EQ |
 | [Bluetooth](Bluetooth) | Headphones and controllers, their battery and codec |
 | [Troubleshooting and logs](Troubleshooting-and-Logs) | Logs, common problems, known issues, reporting a bug |
+
+**About the pictures:** they come from a Thor running Asgard, rendered by Asgard Home itself. The network name, IP
+address and Bluetooth device in them are examples; on your Thor they show your own.
 
 Found a mistake on a page, or something that doesn't work as written?
 [Open an issue](https://github.com/AsgardOperationSystem/asgardos/issues).

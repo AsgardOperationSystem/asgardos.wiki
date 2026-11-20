@@ -31,6 +31,8 @@ different volume, and the first key press doesn't jump. Not yet confirmed on a T
 
 ## How to choose the speaker EQ
 
+<a href="images/settings-audio.jpg"><img src="images/settings-audio.jpg" width="640" alt="Settings > Hardware > Audio"></a>
+
 **Settings > Hardware > Audio > Speaker EQ**, step with left and right:
 
 | Choice | Sound |
@@ -62,6 +64,8 @@ To switch between headphones:
 The Headphone EQ row shows the profile in use ("AutoEQ profile: …").
 
 ## How to change bass, mid and treble
+
+<a href="images/settings-tone.jpg"><img src="images/settings-tone.jpg" width="640" alt="Bass, mid and treble for the speaker and the headphones"></a>
 
 **Settings > Hardware > Audio > Bass, mid and treble** ("For the speaker and the headphones, on top of their EQ"):
 bass (below 100 Hz), mid (around 1 kHz) and treble (above 8 kHz), each from −6 to +6 dB, separately for the speaker and
