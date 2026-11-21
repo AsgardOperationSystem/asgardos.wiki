@@ -25,19 +25,69 @@
 
 ## 1. Get OpenABL on the Thor
 
-Asgard boots through [OpenABL](https://github.com/OpenHandheldCollective/OpenABL), an open-source boot menu that
-replaces the Thor's bootloader (ABL). Asgard has no installer of its own for this step. Install OpenABL first, from
-OpenABL's own instructions or [ROCKNIX's Thor page](https://rocknix.org/devices/ayn/thor-sm8550/), and then come back.
+Asgard boots through [OpenABL](https://github.com/OpenHandheldCollective/OpenABL), an open boot menu that replaces the
+Thor's bootloader. Asgard is made for OpenABL v1.2.
 
-- **You already run ROCKNIX on OpenABL:** nothing to do. Holding Vol- at power-on opens the OpenABL menu.
-- **You run ROCKNIX's older bootloader** (not OpenABL): it can't boot Asgard. Move to OpenABL first, following
-  ROCKNIX's or OpenABL's instructions.
-- **Your Thor is stock Android:** follow [Install from stock Android](Install-From-Android), step by step, with
-  pictures. Whatever you follow, **back up both stock ABL slots (`abl_a`, `abl_b`) first and copy the backup off the
-  Thor.** That copy is how you get back to stock later, and it's the first thing anyone helping you recover will ask
-  for.
+- **You already run ROCKNIX on OpenABL:** nothing to do. Holding Vol- at power-on opens the OpenABL menu. Go to step 2.
+- **You run ROCKNIX's older bootloader** (not OpenABL): move to OpenABL first, with ROCKNIX's or OpenABL's
+  instructions.
+- **Your Thor is stock Android:** follow the steps below. Every detail, and how to go back to stock, is in
+  [Install from stock Android](Install-From-Android).
 
-Asgard is made for OpenABL v1.2.
+<a href="images/install-from-android-steps.png"><img src="images/install-from-android-steps.png" width="900" alt="Back up, copy off, flash OpenABL, hold Vol- at power-on, boot the card"></a>
+
+### Get the files
+
+Open this page in **Chrome on the Thor** and tap each link. Chrome saves them in **Download**; if it asks, choose
+**Download**. Keep the names as they are.
+
+| File | What it does |
+|---|---|
+| [abl-backup.sh](https://raw.githubusercontent.com/wiki/AsgardOperationSystem/asgardos/files/abl-backup.sh) | Copies AYN's bootloader into `Download/abl-backup`. Reads only. |
+| [abl-flash.sh](https://raw.githubusercontent.com/wiki/AsgardOperationSystem/asgardos/files/abl-flash.sh) | Writes OpenABL to both slots, checking each one. |
+| [abl-restore.sh](https://raw.githubusercontent.com/wiki/AsgardOperationSystem/asgardos/files/abl-restore.sh) | Puts your backup back, to return to stock. |
+| [abl_signed-SM8550.elf](https://github.com/OpenHandheldCollective/OpenABL/releases/download/v1.2/abl_signed-SM8550.elf) | OpenABL v1.2 for the Thor. |
+
+### Run a script as root
+
+AYN's settings run a script as root, no unlock needed. Same steps for every script:
+
+1. **Settings > Thor settings**.
+
+   <a href="images/android-settings-thor.jpg"><img src="images/android-settings-thor.jpg" width="560" alt="Android Settings with Thor settings"></a>
+
+2. At the very bottom: **Run script as Root**.
+
+   <a href="images/android-run-script-row.jpg"><img src="images/android-run-script-row.jpg" width="560" alt="Run script as Root at the bottom of Thor settings"></a>
+
+3. **Select a script**.
+
+   <a href="images/android-run-script-warning.jpg"><img src="images/android-run-script-warning.jpg" width="560" alt="AYN's warning, with Select a script"></a>
+
+4. Tap the script in **Download**.
+
+   <a href="images/android-script-picker.jpg"><img src="images/android-script-picker.jpg" width="560" alt="The scripts in Download"></a>
+
+5. Check the name, then **Run**. **Run script completed.** appears at the bottom.
+
+   <a href="images/android-confirm-backup.jpg"><img src="images/android-confirm-backup.jpg" width="560" alt="You selected script abl-backup.sh, do you want to run it now?"></a>
+
+### Back up, then flash
+
+1. Run **abl-backup.sh**. **Files > Download > abl-backup** now holds `abl_a.img` and `abl_b.img` (1 MB each).
+
+   <a href="images/android-backup-folder.jpg"><img src="images/android-backup-folder.jpg" width="560" alt="The abl-backup folder in Files"></a>
+
+2. **Copy the `abl-backup` folder to your computer** (USB cable, **File transfer**) and keep a second copy. It's your
+   way back to stock, and the first thing anyone helping you will ask for.
+3. Run **abl-flash.sh**.
+
+   <a href="images/android-confirm-flash.jpg"><img src="images/android-confirm-flash.jpg" width="560" alt="You selected script abl-flash.sh, do you want to run it now?"></a>
+
+4. Open **Download/abl-flash-result.txt**. `abl_a OK` and `abl_b OK`: done. Anything else: **don't restart**; run
+   **abl-restore.sh** and see [Install from stock Android](Install-From-Android#3-put-openabl-on-the-thor).
+5. Power off, then hold **Vol-** and press **Power**: the OpenABL menu opens. If it asks for a **Device model**,
+   choose the AYN Thor.
 
 ## 2. Write the card
 
