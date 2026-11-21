@@ -1,6 +1,6 @@
 # Updates
 
-From Asgard 0.0.2, the Thor finds new releases by itself and installs them for you 🧪.
+From Asgard 0.0.2, the Thor finds new releases by itself and installs them for you.
 
 ## A new release is out
 
