@@ -1,138 +1,141 @@
 # Install from stock Android
 
-This page takes a Thor that still runs AYN's Android, with AYN's own bootloader, to the point where it can boot Asgard:
-it puts [OpenABL](https://github.com/OpenHandheldCollective/OpenABL) on the Thor, and says how to go back to stock.
-Then [Install](Install) takes over from step 2, writing the card.
+This page takes a Thor that still runs AYN's Android to the point where it can boot Asgard. It puts
+[OpenABL](https://github.com/OpenHandheldCollective/OpenABL), an open boot menu, in place of AYN's bootloader. Then
+[Install](Install) takes over from step 2, writing the SD card. Android stays on the Thor and keeps working.
 
-> **Read this first.** OpenABL replaces the Thor's bootloader (ABL). If both copies of it end up broken, the Thor shows
-> nothing at power-on and the only way back is Qualcomm's emergency download mode (EDL) with AYN's factory firmware,
-> which neither Asgard nor AYN publishes. The steps below check every write before the next one, and you keep a copy of
-> the stock bootloader off the Thor, but the risk isn't zero.
-
-> **How sure we are 🧪:** each step below was done on our Thor, but not this exact sequence. Our Thor went from stock to
-> ROCKNIX's bootloader from Android with the same method (AYN's Run Script, `dd`, both slots), and later to OpenABL
-> v1.2 from Linux. A stock Thor going straight to OpenABL with these commands hasn't been tried yet. If you do it,
-> please [report](https://github.com/AsgardOperationSystem/asgardos/issues) how it went.
+> **Read this first.** If the bootloader ends up broken in both of its slots, the Thor shows nothing at power-on and the
+> only way back is Qualcomm's emergency download mode (EDL) with AYN's factory firmware. The scripts below check every
+> write, and you keep a copy of AYN's bootloader, but the risk isn't zero. 🧪 Going from stock straight to OpenABL with
+> these scripts hasn't been done end to end yet; please [report](https://github.com/AsgardOperationSystem/asgardos/issues)
+> how it went.
 
 <a href="images/install-from-android-steps.png"><img src="images/install-from-android-steps.png" width="900" alt="The five steps: back up, copy off, flash OpenABL, hold Vol- at power-on, boot the card"></a>
 
-Android stays on the Thor and keeps working: OpenABL boots it when you hold **Vol+** at power-on, or when its Boot mode
-is set to *Android*. Your Android apps and data aren't touched by these steps.
-
 ## What you need
 
-- An **AYN Thor Pro, Base or Max** (SM8550) on AYN's Android. Ours ran firmware `Thor_V1.0.0.377_20260206`
-  (Android 13). The Thor Lite is a different chip and isn't supported.
-- **No unlock and no Magisk.** AYN's Android has its own way to run a script as root: **AYN Settings > Run Script**.
-- A **computer**, to keep the backup and write the SD card, and a USB-C cable to copy files.
-- **OpenABL v1.2 for SM8550**, from
-  [OpenABL's releases](https://github.com/OpenHandheldCollective/OpenABL/releases/tag/v1.2): the file
-  `abl_signed-SM8550.elf` (532,480 bytes). Its SHA-256 is
-  `2a2808d12f2d494ddd2c39093bbffa90bc43402050be1a87baf6a4c37c830163`, the same build our Thor runs. The commands below
-  check it and refuse any other file.
-- The Asgard image and a microSD card, for afterwards (see [Install](Install)).
+- An **AYN Thor Pro, Base or Max** on AYN's Android. The Thor Lite is a different chip and isn't supported.
+- **No unlock and no root app.** AYN's own settings can run a script as root.
+- A computer, to keep the backup and write the SD card.
+- These files in the Thor's **Download** folder. The easiest way: open this page in **Chrome on the Thor** and tap each
+  link; Chrome saves them to Download. If Chrome asks whether to keep a file, choose **Download**.
 
-## About Run Script
+| File | What it does |
+|---|---|
+| [abl-backup.sh](https://raw.githubusercontent.com/wiki/AsgardOperationSystem/asgardos/files/abl-backup.sh) | Copies AYN's bootloader into `Download/abl-backup`. Reads only. |
+| [abl-flash.sh](https://raw.githubusercontent.com/wiki/AsgardOperationSystem/asgardos/files/abl-flash.sh) | Writes OpenABL to both bootloader slots, checking each one. |
+| [abl-check.sh](https://raw.githubusercontent.com/wiki/AsgardOperationSystem/asgardos/files/abl-check.sh) | Says what each slot holds. Reads only. |
+| [abl-restore.sh](https://raw.githubusercontent.com/wiki/AsgardOperationSystem/asgardos/files/abl-restore.sh) | Puts your backup back: AYN's bootloader again. |
+| [abl_signed-SM8550.elf](https://github.com/OpenHandheldCollective/OpenABL/releases/download/v1.2/abl_signed-SM8550.elf) | OpenABL v1.2 for the Thor, from OpenABL's releases. |
 
-**Run Script** runs a file as root, **one line at a time**. A command split across lines breaks, so every command on
-this page is a single line. Make each one a small text file on your computer (for example `abl-backup.sh`), copy it to
-the Thor's **Download** folder over USB, then in **AYN Settings > Run Script** pick that file.
+Keep the names exactly as they are: no `(1)` added by a second download. The flash script only accepts that exact
+OpenABL file (it checks its SHA-256, `2a2808d1…0163`).
 
-Run Script doesn't show output, so each command writes what happened to a text file in **Download**: open it in a file
-manager on the Thor, or copy it to the computer.
+> Making the scripts yourself instead? AYN's script runner reads **one line at a time, at most 255 characters**, and
+> each line runs on its own. Copy the files as they are, with Unix line endings; don't join or split lines.
+
+## How to run a script as root
+
+You'll do this three times, so here it is once.
+
+1. Open **Settings** and scroll down to **Thor settings**.
+
+   <a href="images/android-settings-thor.jpg"><img src="images/android-settings-thor.jpg" width="560" alt="Android Settings with Thor settings"></a>
+
+2. Scroll to the very bottom of Thor settings and tap **Run script as Root**.
+
+   <a href="images/android-run-script-row.jpg"><img src="images/android-run-script-row.jpg" width="560" alt="Run script as Root at the bottom of Thor settings"></a>
+
+3. AYN warns you to run only scripts you trust. Tap **Select a script**.
+
+   <a href="images/android-run-script-warning.jpg"><img src="images/android-run-script-warning.jpg" width="560" alt="AYN's warning, with Select a script"></a>
+
+4. The file picker opens in **Download**. Tap the script.
+
+   <a href="images/android-script-picker.jpg"><img src="images/android-script-picker.jpg" width="560" alt="The scripts in Download"></a>
+
+5. Check the name in the question, then tap **Run**. A short **Run script completed.** message appears at the bottom.
+
+   <a href="images/android-confirm-backup.jpg"><img src="images/android-confirm-backup.jpg" width="560" alt="You selected script abl-backup.sh, do you want to run it now?"></a>
+   <a href="images/android-run-completed.jpg"><img src="images/android-run-completed.jpg" width="560" alt="Run script completed."></a>
+
+Each script writes its result to a text file in **Download**. Open it with the **Files** app.
 
 ## 1. Back up the bootloader
 
-Save this as `abl-backup.sh` and run it with Run Script:
+Run **abl-backup.sh**. Then open **Files > Download > abl-backup**: it holds both bootloader slots (`abl_a.img`,
+`abl_b.img`, 1 MB each), the parts that load them, and `sha256.txt`. `Download/abl-backup-result.txt` says
+**Backup done**.
 
-```
-mkdir -p /sdcard/Download/abl-backup && cd /sdcard/Download/abl-backup && for p in abl_a abl_b xbl_a xbl_b xbl_config_a xbl_config_b uefi_a uefi_b; do [ -e /dev/block/by-name/$p ] && dd if=/dev/block/by-name/$p of=$p.img bs=1M; done; sha256sum *.img > sha256.txt; getprop ro.boot.slot_suffix > slot.txt; getprop ro.build.display.id > firmware.txt
-```
-
-It copies both bootloader slots (`abl_a`, `abl_b`), and the parts that load them (`xbl`, `xbl_config`, `uefi`), into
-**Download/abl-backup**, with their checksums. Only `abl_a` and `abl_b` are needed to go back to stock; the rest is for
-whoever helps you if something goes badly wrong.
+<a href="images/android-backup-folder.jpg"><img src="images/android-backup-folder.jpg" width="560" alt="The abl-backup folder in Files"></a>
 
 ## 2. Copy the backup off the Thor
 
-1. Copy the whole **Download/abl-backup** folder to your computer over USB.
-2. Check it there: `abl_a.img` and `abl_b.img` are 1 MB each (1,048,576 bytes), not empty, and on Linux or macOS
-   `sha256sum -c sha256.txt` (or `shasum -a 256 -c sha256.txt`) in that folder says **OK** for every file.
-3. Put a second copy somewhere other than that computer (a USB stick, cloud storage).
+1. Connect the Thor to your computer with a USB-C cable. Pull down the notification shade, tap the USB notification and
+   choose **File transfer**.
+2. Copy the whole **Download/abl-backup** folder to the computer.
+3. On Linux or macOS, check it in that folder: `sha256sum -c sha256.txt` must say **OK** for every file.
+4. Put a second copy somewhere else (a USB stick, cloud storage).
 
-Don't go on until both copies exist. This backup is the only way back to AYN's bootloader without EDL.
+Don't go on until both copies exist: this backup is your way back to AYN's bootloader.
 
 ## 3. Put OpenABL on the Thor
 
-1. Copy `abl_signed-SM8550.elf` into the Thor's **Download** folder (not into `abl-backup`).
-2. Save this as `abl-flash.sh` and run it with Run Script:
+Run **abl-flash.sh**. Check the name before you tap **Run**.
 
-```
-cd /sdcard/Download && E=abl_signed-SM8550.elf && S=2a2808d12f2d494ddd2c39093bbffa90bc43402050be1a87baf6a4c37c830163 && [ "$(sha256sum $E | cut -d' ' -f1)" = "$S" ] && [ -s abl-backup/abl_a.img ] && [ -s abl-backup/abl_b.img ] && dd if=$E of=/dev/block/by-name/abl_b bs=1M && sync && [ "$(head -c 532480 /dev/block/by-name/abl_b | sha256sum | cut -d' ' -f1)" = "$S" ] && dd if=$E of=/dev/block/by-name/abl_a bs=1M && sync && [ "$(head -c 532480 /dev/block/by-name/abl_a | sha256sum | cut -d' ' -f1)" = "$S" ] && echo "OK: both slots hold OpenABL v1.2" > abl-flash-result.txt || echo "STOPPED: do not restart, read the guide" > abl-flash-result.txt
-```
+<a href="images/android-confirm-flash.jpg"><img src="images/android-confirm-flash.jpg" width="560" alt="You selected script abl-flash.sh, do you want to run it now?"></a>
 
-3. Open **Download/abl-flash-result.txt**.
+Then open **Download/abl-flash-result.txt**:
 
-| It says | What it means | What to do |
-|---|---|---|
-| `OK: both slots hold OpenABL v1.2` | Both slots were written and read back correctly. | Go on to step 4. |
-| `STOPPED…` | Something didn't match, and the command stopped there: a wrong or damaged `.elf`, a missing backup, or a slot that didn't read back right. | **Don't restart the Thor.** Run the restore command in [Back to stock](#back-to-stock), check it says OK, then look for the cause before trying again. |
+| It says | What to do |
+|---|---|
+| `abl_a OK` and `abl_b OK` | Done: both slots hold OpenABL. Go on to step 4. |
+| Anything else | **Don't restart.** Run **abl-restore.sh**, check `abl-restore-result.txt` says OK twice, then find the cause (usually a missing backup or a wrong `.elf`). |
 
-The command writes slot `abl_b` first, reads it back, and only then writes `abl_a`. Both slots must hold OpenABL: the
-Thor never falls back to the other slot by itself.
+The script writes slot B first, reads it back, and only then writes slot A. If the `.elf` or the backup is missing, it
+writes nothing. Both slots must hold OpenABL: the Thor never falls back to the other slot by itself.
 
 ## 4. Open the OpenABL menu
 
-Power the Thor off. Hold **Vol-** and press **Power**: the OpenABL menu opens.
+Power the Thor off. Hold **Vol-** and press **Power**.
 
-<a href="https://github.com/OpenHandheldCollective/OpenABL/blob/main/Docs/main-menu.png"><img src="https://github.com/OpenHandheldCollective/OpenABL/raw/main/Docs/main-menu.png" width="640" alt="The OpenABL menu"></a>
+<a href="https://github.com/OpenHandheldCollective/OpenABL/blob/main/Docs/main-menu.png"><img src="https://github.com/OpenHandheldCollective/OpenABL/raw/main/Docs/main-menu.png" width="560" alt="The OpenABL menu"></a>
 
-*OpenABL's main menu, from OpenABL's own documentation (GPL-3.0, Open Handheld Collective). It was taken on another
-handheld, so the right-hand panel names a different chip and model; the Thor's says SM8550 and AYN Thor.*
+*OpenABL's menu, from OpenABL's documentation (GPL-3.0, Open Handheld Collective), shown on another handheld.*
 
 | At power-on | What happens |
 |---|---|
-| Nothing held | Boots the chosen **Boot mode** (Linux by default) from the **Boot source**. With no Linux found it opens the menu and says why. |
+| Nothing held | Boots the **Boot mode** (Linux by default) from the **Boot source**. With no Linux found, the menu opens and says why. |
 | **Vol-** | Opens the menu. |
-| **Vol+** | Boots Android (when Boot mode is Linux). |
+| **Vol+** | Boots Android. |
 
 In the menu, **Vol+ / Vol-** move and **Power** selects. If it asks for a **Device model**, choose the AYN Thor.
-**Device info** shows the OpenABL version: it should say 1.2.
-
-If you want the Thor to start Android when you just press Power, set **Boot mode** to *Android* and hold **Vol-** when
-you want the menu. Either way, nothing else changes in Android.
+Prefer Android when you just press Power? Set **Boot mode** to *Android*; hold Vol- for the menu.
 
 ## 5. Install Asgard
 
-Continue with [Install](Install) from **step 2, Write the card**. Booting the card is the same menu: **Boot source** to
-*SD card*, then **Start**.
+Continue with [Install](Install) from **step 2, Write the card**. To boot it: **Boot source** to *SD card*, then
+**Start**.
 
-<a href="images/home-consoles.jpg"><img src="images/home-consoles.jpg" width="440" alt="Asgard Home after the first boot"></a>
+<a href="images/home-consoles.jpg"><img src="images/home-consoles.jpg" width="440" alt="Asgard Home"></a>
 
 ## Back to stock
 
-This writes the backup from step 1 back into both slots. Android is still reachable: hold **Vol+** at power-on.
+1. Boot Android: hold **Vol+** at power-on.
+2. Make sure **Download/abl-backup** still holds your backup (copy it back from the computer if not).
+3. Run **abl-restore.sh**. It checks each image against `sha256.txt` before writing it.
+4. Open **Download/abl-restore-result.txt**: `abl_a OK` and `abl_b OK` means the next start is AYN's bootloader,
+   straight into Android. Anything else: don't restart; ask for help with your backup at hand.
 
-1. Make sure **Download/abl-backup** on the Thor still holds `abl_a.img`, `abl_b.img` and `sha256.txt` (copy them back
-   from your computer if not).
-2. Save this as `abl-restore.sh` and run it with Run Script:
-
-```
-cd /sdcard/Download/abl-backup && grep ' abl_[ab].img' sha256.txt | sha256sum -c && dd if=abl_b.img of=/dev/block/by-name/abl_b bs=1M && dd if=abl_a.img of=/dev/block/by-name/abl_a bs=1M && sync && grep ' abl_[ab].img' sha256.txt | sed 's| abl_\(.\).img| /dev/block/by-name/abl_\1|' | sha256sum -c && echo "OK: stock bootloader restored" > ../abl-restore-result.txt || echo "FAILED: do not restart" > ../abl-restore-result.txt
-```
-
-3. Open **Download/abl-restore-result.txt**. If it says OK, the next restart boots AYN's bootloader straight into Android.
-   If it says FAILED, don't restart: ask for help first, with the backup at hand.
-
-If an Asgard install is on internal storage, remove it first from the OpenABL menu with **Uninstall CFW**, if you want
-that space back. That option also **wipes Android's data**, after asking twice.
+**abl-check.sh** tells you at any time what's in the slots: `OpenABL` or `other` for each, in
+`Download/abl-check-result.txt`.
 
 ## Good to know
 
-- **Android system updates:** an AYN update can put AYN's bootloader back. If the OpenABL menu stops appearing after an
-  update, back up again (step 1, into a new folder so the old backup stays) and run step 3 again.
-- **The SD card and Android:** an Asgard card doesn't change anything in Android. Take it out and Android works as before.
-- **A blank screen at power-on** after step 3 means the bootloader didn't load. Try **Vol+** and **Vol-** at power-on
-  first. If nothing at all shows, that's the EDL case: see [Install > Recovery](Install#recovery) and
-  [open an issue](https://github.com/AsgardOperationSystem/asgardos/issues) with your backup at hand.
-- More on OpenABL itself: [its wiki](https://github.com/OpenHandheldCollective/OpenABL/wiki).
+- **Android system updates** can put AYN's bootloader back. If the OpenABL menu stops appearing after one, back up
+  again (rename the old `abl-backup` folder first so you keep it) and run abl-flash.sh again.
+- **Removing Asgard from internal storage:** the OpenABL menu's **Uninstall CFW** does it, and also **wipes Android's
+  data**, after asking twice.
+- **A blank screen at power-on** after step 3: try **Vol+** and **Vol-** at power-on. If nothing at all shows, see
+  [Install > Recovery](Install#recovery).
+- More on OpenABL: [its wiki](https://github.com/OpenHandheldCollective/OpenABL/wiki).

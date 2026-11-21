@@ -35,8 +35,7 @@ What a fresh install starts with, and where to change it:
 <a href="images/settings-general.jpg"><img src="images/settings-general.jpg" width="640" alt="Settings, General page"></a>
 
 Press **Start (+)** in Home. (With a game selected, Start opens that game's settings instead; go back to the consoles
-with B first.) A gear button beside the power button in the top bar opens Settings by touch too. That button
-is new and not yet confirmed on a Thor.
+with B first.) A gear button beside the power button in the top bar opens Settings by touch too 🧪.
 
 In Settings, Up and Down pick a category on the left (General, Appearance, Library, Achievements, Hardware, About,
 Power). A or Right enters it. Left and Right change a value, A opens or runs a row, B goes back, and Start closes
@@ -65,7 +64,7 @@ of two ways:
 The login is `root` with the root password.
 
 No PC? The **Terminal** tool in Home's Tools opens a shell on the Thor itself, with a keyboard on the bottom screen.
-It's new and not yet fully checked on a Thor.
+🧪
 
 ## How to change the root password
 
@@ -86,9 +85,9 @@ A fresh install has no stick calibration: the sticks run on the driver's own ran
 drifts or doesn't reach its edges, calibrate it:
 
 - Settings > Hardware > **Calibration**: **Left stick**, **Right stick**, **Left trigger** and **Right trigger**, one at
-  a time, then **Test controls**. This is new and not yet confirmed on a Thor.
+  a time, then **Test controls** 🧪.
 - If you calibrated this Thor before, put its values in [asgard.yml](Asgard-yml#stick-calibration) and every fresh
-  install starts with them. Also new and not yet confirmed on a Thor.
+  install starts with them 🧪.
 
 Touch calibration for each screen is on the same page. Details: [Calibration](Calibration).
 

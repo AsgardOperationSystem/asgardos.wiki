@@ -5,8 +5,6 @@ background (radios, fan, stick lights, sensors). Asgard gives you a setting for 
 games that need it, so a 2D game can run cool and slow while a Switch game keeps full speed. This page lists every
 lever, how to read the battery report, how the charge limit works, and what to expect from sleep.
 
-Marks used here: **new** means built and tested on a computer, but not yet confirmed on a real Thor.
-
 ## What uses the battery
 
 | Part | What raises it | Lever |
@@ -38,8 +36,7 @@ while you're in Asgard Home. Defaults: little 90 %, big 75 %, prime 75 %, GPU 10
 **Auto**, which lowers the maximum clocks on its own to what the game needs.
 
 **While playing:** press Home to open the [in-game menu](In-Game-Menu), then **Performance > CPU and GPU**. A change
-is saved to that game and applies when you leave the page. This was checked on a Thor with the GPU cap; the CPU rows
-use the same path but weren't tried there. PPSSPP, ARMSX2, AetherSX2 and Flycast open their own menus, so they don't
+is saved to that game and applies when you leave the page. PPSSPP, ARMSX2, AetherSX2 and Flycast open their own menus, so they don't
 have this tile yet: set their caps in Settings instead.
 
 Good to know:
@@ -53,7 +50,6 @@ Good to know:
   top screen.
 - **Switch games default to 60 Hz on the top screen.** No Switch game runs faster than 60 fps, so 120 Hz would only
   cost power. Home itself stays at 120 Hz. You can change it back per system or per game in Hardware overrides.
-  **New:** the saving hasn't been measured yet.
 - **Brightness.** **Settings > Hardware > Display > Brightness**, or the volume/brightness page of the
   [Thor Panel](Thor-Panel). **Separate screen brightness** lets you dim the bottom screen on its own. Per game, each
   screen's brightness can also be set in Hardware overrides.
@@ -92,7 +88,7 @@ last only while the game runs; Home gets its own profile back when you leave. Ev
 
 ## Quick recipes
 
-These are starting points, not measured results. Try them, then check the battery report.
+These are starting points. Try them, then check the battery report.
 
 | Situation | Try this |
 |---|---|
@@ -140,21 +136,18 @@ again. It may go a little past the limit.
 **Bypass charging** (same page): on the cable, the Thor runs from the charger and leaves the battery alone. It only
 charges if the battery drops below 20 %. Use it for long sessions plugged in.
 
-### Gauge recalibration (new)
+### Gauge recalibration 🧪
 
 Kept under a limit, the battery gauge drifts: each day it counts a little more charge as "full", so the shown level
 reads low. When it has drifted 5 % since the last full charge, the next charge goes to 100 % once, and the Charge limit
 row says "The next charge goes to 100% once, to recalibrate the battery gauge". After that the limit applies again.
-This doesn't happen with bypass charging or with the limit off. **New:** not yet confirmed on a Thor.
+This doesn't happen with bypass charging or with the limit off.
 
 ## What to expect from sleep
 
-Closing the lid puts the Thor in a deep sleep. Measured on one Thor, sleep draws about 20–30 mA, roughly 0.3 % of the
-battery an hour, so a night's sleep costs a few percent. Lower than about 22 mA isn't possible yet; that's being
-worked on.
-
-Right after a full charge, the gauge can make a sleep look almost free. That's a measuring artifact: judge sleep drain
-from a sleep of an hour or more, started well below full. More on sleep in [Sleep and screens off](Sleep-and-Screens-Off).
+Closing the lid puts the Thor in a deep sleep. A night's sleep costs a few percent of the battery. Right after a full
+charge the gauge can make a sleep look almost free: judge sleep drain from a sleep of an hour or more, started well
+below full. More in [Sleep and screens off](Sleep-and-Screens-Off).
 
 ## Good to know
 
@@ -164,4 +157,3 @@ from a sleep of an hour or more, started well below full. More on sleep in [Slee
   that use it ([Gyro](Gyro)).
 - A game set to "Screens off, keep running" stays awake with the screens off: the big and prime cores go offline and
   the little cores are capped, but it still uses much more than real sleep.
-- Battery figures on this page come from one unit. Yours may differ.

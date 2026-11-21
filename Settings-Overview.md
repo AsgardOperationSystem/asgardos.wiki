@@ -4,10 +4,6 @@ Asgard Home's Settings is where you set up the Thor without a keyboard or a PC. 
 on the left, rows on the right. This page lists every category and every row, says in one line what each does, and
 links to the page that explains it in detail. The labels here are the ones on the screen.
 
-A 🧪 next to a row means the feature is new: it's built and tested off the device, but not yet confirmed on a real
-Thor. ⚠️ means it works with a known limit. Rows with no mark are features the feature list shows as working, or rows it
-doesn't list on their own.
-
 ## How to open Settings
 
 <a href="images/settings-general.jpg"><img src="images/settings-general.jpg" width="640" alt="Settings, General page"></a>

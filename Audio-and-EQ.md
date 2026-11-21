@@ -5,8 +5,6 @@ speakers out of the box, corrects your headphones with an AutoEQ profile, and le
 output, even from inside a game. This page covers where sound goes, volume, both EQs, the in-game Sound tile, and the
 menu sounds and charger chimes.
 
-Marks used here: **new** means built and tested on a computer, but not yet confirmed on a real Thor.
-
 All the audio settings are in **Settings > Hardware > Audio** ("Volume and menu sounds").
 
 ## Where sound plays
@@ -25,9 +23,8 @@ You don't need to pick an output: the jack takes over when something is plugged 
 - Or **Settings > Hardware > Audio > Volume** ("Speaker and headphones"), in steps of 10 %.
 - Or the volume slider in the [Thor Panel](Thor-Panel) (AYN button).
 
-**One volume for every output (new).** Bluetooth headphones, the headphone jack and boot come up at the same volume the
-keys step from, not at an old level saved for that output. So plugging in headphones doesn't suddenly play at a
-different volume, and the first key press doesn't jump. Not yet confirmed on a Thor.
+**One volume for every output** 🧪. Bluetooth headphones, the headphone jack and boot come up at the same volume the
+keys step from, so plugging in headphones doesn't suddenly change the volume.
 
 ## How to choose the speaker EQ
 
@@ -45,7 +42,7 @@ Every EQ ends in a limiter, so no preset (with or without bass and treble on top
 
 ## How to set up headphone EQ with AutoEQ
 
-AutoEQ has correction profiles for thousands of headphone models (about 8,850). The headphone EQ is for wired
+AutoEQ has correction profiles for thousands of headphone models. The headphone EQ is for wired
 headphones in the jack.
 
 1. Connect to Wi-Fi: the search needs internet.
@@ -71,7 +68,7 @@ The Headphone EQ row shows the profile in use ("AutoEQ profile: …").
 bass (below 100 Hz), mid (around 1 kHz) and treble (above 8 kHz), each from −6 to +6 dB, separately for the speaker and
 the headphones. They add to whichever EQ that output uses.
 
-## How to change sound during a game (new)
+## How to change sound during a game 🧪
 
 Press Home to open the [in-game menu](In-Game-Menu) and pick **Sound** ("EQ, bass, mid and treble"). It shows the EQ
 and bass, mid and treble of the output that's playing (speaker or headphones). Changes are heard at once, with no gap
@@ -79,8 +76,6 @@ in the game's sound, and they're the same settings as in Settings, so they stay.
 
 - Bluetooth has no EQ. With Bluetooth playing, the page shows the speaker's settings and says so.
 - If a game has its own Sound EQ override, the menu shows it and leaves it alone.
-
-**New:** built and host-tested, not yet confirmed on a Thor.
 
 ## How to set EQ per game
 

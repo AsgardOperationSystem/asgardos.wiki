@@ -1,0 +1,3 @@
+cd /sdcard/Download/abl-backup && h=$(grep ' abl_b.img' sha256.txt | cut -c1-64) && [ ${#h} = 64 ] && sha256sum abl_b.img | grep -q "^$h " && dd if=abl_b.img of=/dev/block/by-name/abl_b && sync
+cd /sdcard/Download/abl-backup && h=$(grep ' abl_a.img' sha256.txt | cut -c1-64) && [ ${#h} = 64 ] && sha256sum abl_a.img | grep -q "^$h " && dd if=abl_a.img of=/dev/block/by-name/abl_a && sync
+cd /sdcard/Download/abl-backup && for s in a b; do h=$(grep " abl_$s.img" sha256.txt | cut -c1-64); [ ${#h} = 64 ] && sha256sum < /dev/block/by-name/abl_$s | grep -q "^$h " && echo abl_$s OK || echo abl_$s BAD; done > ../abl-restore-result.txt

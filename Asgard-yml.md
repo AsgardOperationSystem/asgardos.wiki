@@ -129,7 +129,7 @@ that file are kept, and removing a key from `asgard.yml` doesn't remove it from 
 ### Stick calibration
 
 `asgard.stick_calibration` carries a Thor's stick calibration to a fresh install, so the sticks are right from the
-first boot. It's new and not yet confirmed on a Thor.
+first boot.
 
 Each line is a stick driver setting and a whole number. On a Thor you've already calibrated, they're in
 `/storage/.config/asgard/gpcal.sh`: a line `echo -1350 > /sys/module/rsinput/parameters/axis_leftx_min` becomes

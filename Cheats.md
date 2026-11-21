@@ -2,7 +2,7 @@
 
 Asgard OS lets you switch cheats on or off for each game from Home, for RetroArch and most standalone emulators. The cheat lists come from databases built into the image, so no internet connection is needed. Your choices are kept per game, and the emulator gets them the next time the game starts.
 
-> Cheats are 🧪: built and tested off the device, not yet confirmed on a Thor.
+> Cheats are 🧪: new, not yet confirmed on a Thor.
 
 ## How to turn cheats on
 
@@ -52,6 +52,6 @@ Other messages you may see: "No cheats found for this game" (the database has no
 - **Applied at the next launch.** Switching a cheat while the game waits in the background does nothing until you quit and start it again.
 - **Your own cheat files are safe.** If you made a cheat file inside the emulator itself, Asgard never overwrites or removes it. In Dolphin and DuckStation only the cheat lines change; your other game settings stay.
 - **Choices are kept by cheat name**, per game, so they survive a database update and follow the game to another emulator with the same cheats.
-- **Matching:** some emulators find a game's cheats by a code inside the file (3DS, PSP, Switch, GameCube/Wii, PS2, PlayStation, N64). Lists from libretro's database (RetroArch and others) are found by the game's name, so files named like the official release (for example `Golden Sun (USA).gba`) work best.
+- **Matching:** some emulators find a game's cheats by a code inside the file (3DS, PSP, Switch, GameCube/Wii, PS2, PlayStation, N64). Lists from libretro's database (RetroArch and others) are found by the game's name, so files named like the official release (for example `My Game (USA).gba`) work best.
 - **`.chd` files** aren't read for PSP, PS2 or PlayStation cheats yet.
 - **RetroAchievements hardcore mode** doesn't allow cheats. See [RetroAchievements](RetroAchievements).

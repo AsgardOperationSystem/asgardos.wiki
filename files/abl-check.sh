@@ -1,0 +1,1 @@
+cd /sdcard/Download && for s in a b; do head -c 532480 /dev/block/by-name/abl_$s | sha256sum | grep -q ^2a2808d12f2d494ddd2c39093bbffa90bc43402050be1a87baf6a4c37c830163 && echo abl_$s OpenABL || echo abl_$s other; done > abl-check-result.txt

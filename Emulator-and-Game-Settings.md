@@ -7,8 +7,6 @@ core, the emulator's options (shaders, aspect ratio, Azahar's resolution and lay
 The hardware rows (CPU, GPU, fan, screens, sleep) work the same way and have their own page:
 [Hardware overrides](Hardware-Overrides).
 
-Per-emulator and per-game settings are marked ✅ in the [feature list](https://github.com/AsgardOperationSystem/asgardos/blob/main/docs/features.md): they've been checked on a Thor.
-
 ## The three layers
 
 | Layer | Where you set it | Applies to |
@@ -83,10 +81,9 @@ An unset row shows where its value comes from:
 
 To clear a value, step the row until it shows one of these again.
 
-**Known gap: a row can say `Default` when a value is in fact set for every game.** ROCKNIX can store a value for every
-console at once, as `global.<option>` (and Asgard's image ships a few, such as `global.rewind=0` and
-`global.autosave=1`). The game uses that value, but the settings row doesn't look it up, so it still says `Default`.
-Only the label is wrong: what the game gets is right. This is listed as a known gap in the
+**Known gap: a row can say `Default` when a value is set for every console.** A value stored as `global.<option>`
+(the image ships a few, such as `global.rewind=0` and `global.autosave=1`) is used by the game, but the row still says
+`Default`. Only the label is wrong. See the
 [spec](https://github.com/AsgardOperationSystem/asgardos/blob/main/SPEC.md#16-known-gaps) (CFG-9).
 
 ## Where values are stored (advanced)
@@ -96,7 +93,7 @@ Samba or SSH. The nesting is in the key names:
 
 | Layer | Key | Example |
 |---|---|---|
-| Game | `<system>["<file name>"].<option>` | `3ds["Pokemon X.3ds"].cpu_cap_mid=60` |
+| Game | `<system>["<file name>"].<option>` | `3ds["My Game.3ds"].cpu_cap_mid=60` |
 | Console | `<system>.<option>` | `3ds.cpu_cap_mid=80` |
 | Every console (ROCKNIX) | `global.<option>` | `global.ratio=core` |
 | Emulator and core | `<system>.emulator`, `<system>.core`, and the same with `["<file name>"]` | `gba["Game.gba"].emulator=...` |
@@ -110,14 +107,14 @@ The `<system>` part is the console's short name, the same as its ROMs folder in 
 extension, not its path. Option names are the row names in lower case with `_` for spaces (`cpu_cap_mid`,
 `top_refresh`, `ratio`, `shaderset`).
 
-Worked example, from the spec. With these two lines:
+Example. With these two lines:
 
 ```
 3ds.cpu_cap_mid=80
-3ds["Pokemon X.3ds"].cpu_cap_mid=60
+3ds["My Game.3ds"].cpu_cap_mid=60
 ```
 
-Pokémon X runs its big cores at 60 %. Other 3DS games run at 80 %, and their row reads `Emulator settings (80%)`.
+`My Game.3ds` runs its big cores at 60 %. Other 3DS games run at 80 %, and their row reads `Emulator settings (80%)`.
 Games on other consoles run at full speed, and their row reads `OS (100%)`.
 
 Prefer the Settings rows to editing the file. If you do edit it, do it while no game is running, and don't leave an empty

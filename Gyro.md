@@ -1,15 +1,10 @@
 # Gyro
 
 The Thor has a gyro and accelerometer, and Asgard can pass them to games for motion aiming, like tilting the console to
-aim in Ocarina of Time 3D. The sensor sits inside the Thor's audio/sensor processor (the ADSP), and it only starts when
+aim. The sensor sits inside the Thor's audio/sensor processor (the ADSP), and it only starts when
 that processor is given some files from the Thor's own Android partitions. Those files are Qualcomm's and contain your
 unit's own sensor calibration, so Asgard can't ship them in the image. You copy them over once, then turn the gyro on
 for the games that use it.
-
-| Feature | Status |
-|---|---|
-| Gyro (DSU / cemuhook) in emulators | ✅ checked on a Thor: Azahar uses it, aiming in Ocarina of Time 3D works |
-| Gyro for Steam and SDL games (through the virtual DualSense) | 🧪 new: only tested against a fake, not on a Thor |
 
 ## Which games can use it
 
@@ -19,8 +14,6 @@ The gyro is served two ways while it's on:
   gyro is running. Cemu (Wii U) ships with this server set as its motion source. Dolphin can read a DSU server too, but
   the image doesn't set that up for you.
 - As the motion sensor of the **virtual DualSense** that games see, for Steam Input and SDL games 🧪.
-
-Only Azahar has been checked on a Thor.
 
 ## How to set it up
 
@@ -78,10 +71,7 @@ games: they use their own Gyro setting. Leave it off unless you need it; it uses
 
 - Without `sensors-root/`, the sensor service simply doesn't start, and turning a Gyro row on has no effect.
 - If the axes feel wrong in a game, the mapping can be changed with `asgard.motion_map` in `system.cfg` (default
-  `-y,z,-x`, measured on a Thor). The DualSense side has its own, `asgard.motion_map_pad`, whose signs haven't been
-  checked yet.
-- The sensor service is stopped for sleep, and whether it always comes back after a sleep hasn't been fully checked. If
-  the gyro stops working after a sleep, see [Troubleshooting and logs](Troubleshooting-and-Logs); the service's log is
+  `-y,z,-x`). The DualSense side has its own, `asgard.motion_map_pad` 🧪.
+- The sensor service is stopped for sleep. If the gyro stops working after a sleep, see [Troubleshooting and logs](Troubleshooting-and-Logs); the service's log is
   `/var/log/thor-sensorspd.log`.
-- Battery: while the gyro runs, the sensor processor wakes about 185 times a second instead of about 10. See
-  [Battery life](Battery-Life).
+- Battery: while the gyro runs, the sensor processor stays busy and uses more power. See [Battery life](Battery-Life).

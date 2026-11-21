@@ -47,13 +47,13 @@ Select a game, press **−** (Select) and pick **Scrape this game**. The result 
 | libretro thumbnails (the default) | Cover and screenshot, matched by the game's file name | Internet. No account. |
 | ScreenScraper | Description, developer, release date, genre, cover, screenshot and logo, matched by checksum | Internet and a ScreenScraper developer ID (see below) |
 
-> Scraping is ⚠️ partial: libretro thumbnails work, but ScreenScraper is off and hasn't been tested.
+> Scraping ⚠️: libretro thumbnails work. ScreenScraper is off unless you add your own developer ID, and is 🧪.
 
 Good to know about scraping:
 
 - libretro thumbnails cover the common consoles (NES, SNES, N64, Game Boy family, DS, 3DS, GameCube, Wii, PlayStation, PS2, PSP, Mega Drive, Master System, Game Gear, Dreamcast, Saturn, Sega CD, PC Engine, Atari 2600, Neo Geo Pocket, WonderSwan, Virtual Boy). There's no libretro source for Switch games.
-- libretro matches by name, so a file named like the official release (for example `Golden Sun (USA).gba`) finds art more often.
-- **ScreenScraper** is used only when a developer ID and password are set. Asgard doesn't have one yet. You can ask ScreenScraper for your own on their forum and put it in [asgard.yml](Asgard-yml) under `screenscraper:` (`devid`, `devpassword`, and optionally your `username` and `password`, which raise your daily limit). **Settings → General → Profile** shows whether it's set. There's no Settings row to type it in.
+- libretro matches by name, so a file named like the official release (for example `My Game (USA).gba`) finds art more often.
+- **ScreenScraper** is used only when a developer ID and password are set. The image doesn't include one. You can ask ScreenScraper for your own on their forum and put it in [asgard.yml](Asgard-yml) under `screenscraper:` (`devid`, `devpassword`, and optionally your `username` and `password`, which raise your daily limit). **Settings → General → Profile** shows whether it's set. There's no Settings row to type it in.
 - With no description scraped, the details view says "No description scraped for this game."
 - Scraping is one game at a time. There's no "scrape all" yet.
 
@@ -61,7 +61,7 @@ Good to know about scraping:
 
 Asgard reads art and details in ES-DE's layout, so files from ES-DE can be copied over:
 
-- Art: `/storage/ES-DE/downloaded_media/<console>/covers/`, `screenshots/` and `marquees/`, each file named like the game file (for example `Golden Sun (USA).png`).
+- Art: `/storage/ES-DE/downloaded_media/<console>/covers/`, `screenshots/` and `marquees/`, each file named like the game file (for example `My Game (USA).png`).
 - Details: `/storage/ES-DE/gamelists/<console>/gamelist.xml`. Asgard reads the name, description, developer, release date and genre.
 
 Run **Rescan library** afterwards.
@@ -97,15 +97,13 @@ These appear as consoles beside your games.
 | Ports | PortMaster, which installs and runs ports | |
 | PC | Steam (ARM64 client, x86 games through FEX and Proton) and other `.desktop` apps | Steam ✅, other apps 🧪 |
 
-✅ means it was checked on a Thor. 🧪 means it's built and tested off the device but not yet confirmed on a Thor.
-
 Files, Firefox, Terminal and Moonlight open full screen on the right screens.
 
 ![Files](https://raw.githubusercontent.com/AsgardOperationSystem/asgardos/main/docs/screenshots/files.jpg)
 
 ### Steam
 
-Steam runs x86 games through FEX and Proton, in a window on the top screen. Pad settings survive reboots, and covers and store details are fetched for you. Tested: Baba Is You, Hollow Knight, Undertale. Steam can't be paused. Its [in-game menu](In-Game-Menu) has the Steam overlay and Quick Access.
+Steam runs x86 games through FEX and Proton, in a window on the top screen. Pad settings survive reboots, and covers and store details are fetched for you. Steam can't be paused. Its [in-game menu](In-Game-Menu) has the Steam overlay and Quick Access.
 
 ### PC apps
 

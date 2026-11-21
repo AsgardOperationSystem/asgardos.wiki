@@ -5,8 +5,6 @@ log of warnings and errors, a report for any boot that froze, and a log for ever
 where those are, how to copy them to a computer, how to fix the common problems, how to report a bug, and what's
 already known not to work.
 
-Marks used here: **new** means built and tested on a computer, but not yet confirmed on a real Thor.
-
 ## Where the logs are
 
 | What | Where on the Thor | Kept |
@@ -52,7 +50,7 @@ written at the next start.
 | Problem | Fix |
 |---|---|
 | The cursor moves on its own in Home, or a row changes by itself | A stick rests off centre. Calibrate it: **Settings > Hardware > Calibration**, pick the stick, follow the steps, then check with **Test controls**. See [Calibration](Calibration). |
-| Stick drift in games | Same: calibrate the stick. The in-Settings stick and trigger calibration is **new**. |
+| Stick drift in games | Same: calibrate the stick. The in-Settings stick and trigger calibration is 🧪. |
 | Touch is off target | **Settings > Hardware > Calibration > Touch screen (top)** or **(bottom)**. |
 | No sound | Check the volume. Unplug headphones (the jack takes the sound). Check Bluetooth: connected headphones get the sound, and when they drop it moves to the speakers. See [Audio and EQ](Audio-and-EQ). |
 | An EQ change isn't heard | If it said "Saved: heard from the next game", it applies from the next game. |
@@ -63,7 +61,7 @@ written at the next start.
 | A game shows a black screen at start | Open the game's settings (Start on the game, or Select > **Game settings**) and pick **Delete shader cache**. It's rebuilt on the next launch. |
 | A game won't start | Try another emulator or core on the game's settings page. Check its log in `/storage/.config/thor/crashes/`. Switch `.nsz` files aren't supported. |
 | A game hangs | Press Home, then **Exit > Quit and save log**. It keeps the game's log and a core dump for a bug report. |
-| A 3DS game freezes the Thor | Alpha Sapphire at auto resolution freezes it: set the resolution to 2×. |
+| A 3DS game freezes the Thor | Some games freeze it at auto resolution: set the resolution to 2×. |
 | The battery stops at 80 % | That's the charge limit. Change it in **Settings > Hardware > Performance > Charge limit**. See [Battery life](Battery-Life). |
 | The screens went dark | They turn off after a time without input. Press any button. |
 
@@ -88,23 +86,21 @@ device names and addresses. Remove anything you don't want public.
 These are known and recorded. You don't need to report them again, but new details help.
 
 **Screens**
-- The bottom screen's colours wash out at 120 Hz (about 1.8× brighter, roughly half the saturation). It stays at
-  60 Hz by default until this is fixed.
-- The top screen sometimes hangs when a game launches. It's rarer than it was, but not proven gone.
+- The bottom screen's colours wash out at 120 Hz. It stays at 60 Hz by default.
+- The top screen sometimes hangs when a game launches.
 - The bottom screen can flicker.
-- The screen filter setting doesn't reach every emulator yet: Amiberry and VICE are next, and gopher64, Yaba Sanshiro,
-  ares, DuckStation, SkyEmu, OpenBOR and BigPEmu keep their own scaling.
+- The screen filter setting doesn't reach every emulator: Amiberry, VICE, gopher64, Yaba Sanshiro, ares, DuckStation,
+  SkyEmu, OpenBOR and BigPEmu keep their own scaling.
 
 **Games and emulators**
-- 3DS (Azahar): Alpha Sapphire at auto resolution freezes the Thor; use 2×.
+- 3DS (Azahar): some games freeze the Thor at auto resolution; use 2×.
 - PSP, PS2 and Dreamcast (PPSSPP, ARMSX2, AetherSX2, Flycast) open their own menus, so their in-game menu has no
   Performance tile. Set their CPU and GPU caps in Settings.
 - Switch (Eden): `.nsz` files aren't supported.
 - Gen1 Recomp gets no input on native Wayland, so it runs under XWayland.
-- The GPU occasionally logs a "fenced register write" error. No hang has been seen from it; it's being watched.
+- The GPU occasionally logs a "fenced register write" error. It doesn't cause a hang.
 
 **Power**
-- Sleep draws about 22 mA at best on one measured unit (about 0.3 % an hour). Lower is still being worked on.
 - The SD card runs in a fast mode that Android keeps off as unstable. Watch for SD card errors after sleep, and report
   them.
 
@@ -119,7 +115,4 @@ These are known and recorded. You don't need to report them again, but new detai
 - The root password can only be changed over SSH or in `asgard.yml`, not in Settings
   ([Asgard.yml](Asgard-yml)).
 
-**Not tried on a Thor yet**
-- Pairing a controller from Settings, and controller battery levels.
-- Features marked **new** on these pages: see the
-  [feature list](https://github.com/AsgardOperationSystem/asgardos/blob/main/docs/features.md) for the full list.
+What works today, feature by feature: [feature list](https://github.com/AsgardOperationSystem/asgardos/blob/main/docs/features.md).

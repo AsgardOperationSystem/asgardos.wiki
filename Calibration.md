@@ -4,12 +4,6 @@ Touch screens and sticks vary from one Thor to the next. Asgard lets you correct
 PC needed. Touch is calibrated per screen; sticks and triggers one control at a time. Everything is in Settings >
 Hardware > **Calibration**.
 
-| Feature | Status |
-|---|---|
-| Calibration (touch and sticks) | ✅ checked on a Thor |
-| Stick and trigger calibration in Settings | 🧪 new: built and tested off the device, not yet confirmed on a Thor |
-| Stick calibration from `asgard.yml` | 🧪 new, not yet confirmed on a Thor |
-
 ## How to calibrate a touch screen
 
 <a href="images/settings-calibration.jpg"><img src="images/settings-calibration.jpg" width="640" alt="Settings > Hardware > Calibration"></a>
@@ -107,5 +101,5 @@ controller starts, so it's in place on the first boot. A calibration made on the
   directly, so its buttons still work. The pad comes back when the page closes, or at Home's next start if Home stopped
   mid-way.
 - Stick calibration applies before the controller service starts at boot, so the pad doesn't drop out after boot.
-- The older GPcal tool is gone; this replaces it. A calibration GPcal saved before is still used.
+- A calibration saved by the older GPcal tool is still used.
 - Calibration values are personal to your unit. Don't share them as defaults for other Thors.

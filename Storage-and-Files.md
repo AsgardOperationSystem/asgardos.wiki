@@ -61,7 +61,7 @@ This is for Asgard installed on internal storage, with a second microSD card for
 When Asgard itself runs from a card (see [Install](Install)), that card is Asgard's own storage, and your games are in
 `games-internal` on it.
 
-## How to check free space
+## How to check free space 🧪
 
 <a href="images/settings-storage.jpg"><img src="images/settings-storage.jpg" width="640" alt="Settings > Hardware > Storage"></a>
 
@@ -74,7 +74,7 @@ Settings > Hardware > **Storage**. The row on the Hardware page shows free space
 | **Games** | Whether `/storage/roms` is on the SD card or on the internal storage |
 | **System** | The boot partition: the OS image and its updates |
 
-The Storage page is new and not yet confirmed on a Thor. When Asgard runs from a card, **Internal storage** shows that
+When Asgard runs from a card, **Internal storage** shows that
 card's storage partition, since that's where `/storage` is.
 
 ## How to use the Files tool
@@ -83,7 +83,7 @@ card's storage partition, since that's where `/storage` is.
 
 Asgard Files copies, moves, renames and deletes files on the Thor. Open it from Home's **Tools**: **Files**. The folder
 is on the top screen; the places, what you're copying and the actions are on the bottom one. Touch works on both. Files
-is new and not yet fully checked on a Thor.
+is 🧪.
 
 | Button | Does |
 |---|---|
@@ -113,12 +113,11 @@ The bottom screen shows the progress. **Stop** cancels it; what was already copi
 
 ## How fast each storage is
 
-| Storage | Speed | Notes |
-|---|---|---|
-| Internal (UFS 4.0) | 2.6–2.8 GB/s | Checked on a Thor |
-| microSD (UHS-I) | about 76 MB/s | Works on a Thor. Android keeps the card's fast mode off as unstable, so this one is being watched for card errors after a sleep |
+Internal storage (UFS 4.0) is much faster than a microSD card (UHS-I). Big games (Switch, PS2, GameCube) load faster
+from internal storage. A U3/V30 card is fast enough to play from.
 
-Big games (Switch, PS2, GameCube) load faster from internal storage. A U3/V30 card is fast enough to play from.
+Asgard runs the card in a fast mode that Android keeps off as unstable. If you see card errors after a sleep, report
+them.
 
 ## Good to know
 

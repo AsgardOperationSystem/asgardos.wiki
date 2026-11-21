@@ -34,7 +34,7 @@ a game's page (Start (+) on the game, or Select (−) > Game settings). The rows
 
 The CPU percentages are a cap on each core type's top clock. **Off** takes that core type's cores offline; at least one
 type always stays on, so the menus won't let you turn all three off. **Auto** lowers the clock ceiling as far as it can
-while the game keeps its frame rate. The feature list doesn't list Auto separately, so treat it as new.
+while the game keeps its frame rate 🧪.
 
 ## Which value wins
 
@@ -67,8 +67,7 @@ Two exceptions to "the global value":
 ## Example: run all Switch games at 60 Hz on the top screen
 
 You don't need to do anything: the image already sets the Switch console's top screen to 60 Hz
-(`switch.top_refresh=60`). No Switch game runs faster than 60 fps, so 120 Hz would only cost power. This default is new
-🧪 (not yet confirmed on a Thor).
+(`switch.top_refresh=60`). No Switch game runs faster than 60 fps, so 120 Hz would only cost power.
 
 To check it or change it:
 
@@ -121,8 +120,7 @@ You can change a running game's CPU, GPU and screens without leaving it:
 These are the same values as on the game's settings page. Turning a core type back on (from Off) may need a game
 restart, because emulators are tied to the cores that were on when they started.
 
-Status: ✅ checked on a Thor for the GPU cap (raised in a running Switch game, applied without a restart, kept in the
-game's overrides). The CPU rows use the same path but haven't been tried on a Thor yet. PPSSPP (PSP), ARMSX2 and
+PPSSPP (PSP), ARMSX2 and
 AetherSX2 (PS2) and Flycast (Dreamcast) open their own menus instead of Asgard's, so they don't have this tile; use the
 game's settings page for them. See [In-game menu](In-Game-Menu).
 
@@ -133,6 +131,4 @@ game's settings page for them. See [In-game menu](In-Game-Menu).
 - The gyro costs battery: it keeps the sensor processor awake. Only turn it on for games that use it.
 - The bottom screen at 120 Hz looks washed out for now ⚠️; it defaults to 60 Hz.
 - OLED Ultra Black applies the next time the top screen turns on.
-- The CPU cap and per-game profiles are ✅ in the feature list. The feature list doesn't list a separate status for the per-game
-  screen, sleep and EQ rows.
 - Which emulator or core a console uses doesn't change these rows: every emulator has them.

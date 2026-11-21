@@ -88,7 +88,7 @@ RetroAchievements needs support in the emulator. Asgard passes your sign-in and 
 - **RetroArch**, for the consoles RetroAchievements covers,
 - the standalone emulators **melonDS**, **PPSSPP**, **Dolphin**, **ARMSX2**, **AetherSX2**, **Flycast**, **SkyEmu**, **DSperate** and **gopher64**.
 
-The Trophies tab itself is ✅ checked on a Thor. Unlocking hasn't been checked in each of these emulators one by one.
+Unlocking in each of these emulators is 🧪.
 
 **Azahar** (3DS) and **Eden** (Switch) don't take part.
 

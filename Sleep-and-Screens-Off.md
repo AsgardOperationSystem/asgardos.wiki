@@ -5,13 +5,11 @@ Close the lid and come back later to the same moment in your game. Asgard puts t
 such as music. This page explains the difference, what happens to a running game, the radios, waking up, and the
 burn-in protection for the OLED screens.
 
-Marks used here: **new** means built and tested on a computer, but not yet confirmed on a real Thor.
-
 ## Sleep, screens off and idle blank compared
 
 | | What it is | Game | Battery |
 |---|---|---|---|
-| **Sleep** (lid or power button) | The whole chip sleeps | Frozen in place | About 20–30 mA (measured on one unit) |
+| **Sleep** (lid or power button) | The whole chip sleeps | Frozen in place | Lowest: a few percent a night |
 | **Screens off, keep running** (a per-game setting) | Screens off, the Thor stays awake | Keeps running (music keeps playing) | Much more than sleep |
 | **X in Asgard Home** | Both screens off, nothing else changes | — | Saves the screens' share only |
 | **Screens off after** (idle timeout) | Screens off after a time without input | Keeps running | Saves the screens' share only |
@@ -32,8 +30,7 @@ Asgard re-probes the pad on its own.
 
 - The game stays loaded and paused through the sleep. Emulators don't "catch up" the time you were away.
 - With the lid shut, the game stays stopped through any wake (for example plugging in the charger), and continues only
-  when you open the lid. **New:** that it stays silent through every lid-shut wake, including a sleep that was cut
-  short, is host-tested but not yet confirmed on a Thor.
+  when you open the lid.
 - A wake with the lid shut, from plugging or unplugging the cable or from the charge limit, goes back to sleep on its
   own after about 15 seconds.
 
@@ -72,10 +69,9 @@ and the lights.
 that keep running"). Both default to On. A system or game can set its own in Hardware overrides > Sleep, and that
 wins.
 
-- **On:** the radio stays up. Checked on a Thor: music kept playing in Bluetooth headphones with the lid closed, with
-  no stutter.
+- **On:** the radio stays up, and music keeps playing in Bluetooth headphones with the lid closed.
 - **Off:** the radio goes off with the screens and comes back with them. Bluetooth headphones that were connected
-  reconnect with no button press (checked on a Thor).
+  reconnect with no button press.
 
 Turning Bluetooth off with headphones connected can take about 12 seconds. The screens still light at once if you open
 the lid during that time.
@@ -96,9 +92,8 @@ When the screens are off this way, the power button wakes them rather than putti
 
 ## Good to know
 
-- **Sleep drain:** about 20–30 mA on one measured unit, roughly 0.3 % of the battery an hour. Getting below about
-  22 mA is still being worked on. Readings right after a full charge look lower than they really are, so judge a sleep
-  of an hour or more started well below full. See [Battery life](Battery-Life).
+- **Sleep drain:** a night's sleep costs a few percent of the battery. Readings right after a full charge look too low,
+  so judge a sleep of an hour or more started well below full. See [Battery life](Battery-Life).
 - **After a wake or boot,** the Thor ignores the lid for 10 seconds. If you close it right after waking, it can also
   take up to about 15 seconds more before it sleeps, while Wi-Fi settles.
 - **Charging while asleep:** the Thor wakes briefly to stop at the charge limit, then sleeps again. It may go a little

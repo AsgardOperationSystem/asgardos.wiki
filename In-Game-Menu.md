@@ -63,8 +63,8 @@ While the game waits, Home uses its own CPU, GPU, fan and screen settings, and t
 | Page | What you set |
 |---|---|
 | CPU and GPU | The CPU clock cap for each core type (little, big, prime: **Off**, **Auto** or 25-100 %) and the GPU cap (**Auto** or 25-100 %) |
-| Top screen | **Refresh rate**, **Brightness**, **OLED Ultra Black**, and **Colour** (**Warmth**, **Tint**, **Contrast**) |
-| Bottom screen | **Refresh rate**, **Brightness**, and **Colour** |
+| Top screen 🧪 | **Refresh rate**, **Brightness**, **OLED Ultra Black**, and **Colour** (**Warmth**, **Tint**, **Contrast**) |
+| Bottom screen 🧪 | **Refresh rate**, **Brightness**, and **Colour** |
 
 - Use **left/right** to change a value. **A** steps it forward.
 - An unset row says where its value comes from, for example `Emulator settings (80%)` or `OS (100%)`. Step past the last value to unset it again.
@@ -72,9 +72,7 @@ While the game waits, Home uses its own CPU, GPU, fan and screen settings, and t
 - Changes apply when you leave the page or close the menu, not while you step.
 - A core type you turn back on may need a game restart to be used.
 
-> Status: checked on a Thor with the GPU cap in Eden (raised in game, applied without a restart, kept for the game). The CPU rows use the same path but weren't tried there. The screen pages haven't been confirmed on a Thor.
-
-## The Sound tile
+## The Sound tile 🧪
 
 **Sound** shows the EQ and tone for the output that's playing (the speaker, or headphones in the jack):
 
@@ -83,18 +81,14 @@ While the game waits, Home uses its own CPU, GPU, fan and screen settings, and t
 
 Changes are heard at once, with no gap in the game's sound. They're the same settings as **Settings → Hardware → Audio**, so they stay after the game. Bluetooth has no EQ: the page then shows the speaker's and says so. If the game has its own EQ override, the page shows that one. See [Audio and EQ](Audio-and-EQ).
 
-> New: built and tested off the device, not yet confirmed on a Thor.
-
-## The Wi-Fi and Bluetooth tile
+## The Wi-Fi and Bluetooth tile 🧪
 
 **Wi-Fi and Bluetooth** has two tiles, **Wi-Fi** and **Bluetooth**, each showing On or Off. They open the same pages as Settings, drawn as part of the menu: turn the radio on or off, join a network with the on-screen keyboard, pair, connect or disconnect headphones and controllers. **B** returns to the menu. See [Network and Remote Access](Network-and-Remote-Access) and [Bluetooth](Bluetooth).
-
-> New: built and tested off the device, not yet confirmed on a Thor.
 
 ## Good to know
 
 - Input in the first moment after the menu opens is ignored, so the Home tap itself doesn't pick anything.
 - Some emulators can't pause: Steam and PC games keep running under the menu, and Dolphin can't pause either.
-- Eden Duo's pause under the menu is new and not yet confirmed on a Thor.
+- Eden Duo pauses under the menu 🧪.
 - For things the menu doesn't have (an emulator's own options), use the emulator's menu where it has one, such as **RetroArch menu**.
 - The AYN button's [Thor Panel](Thor-Panel) also has a **Quit game** tile and a screenshot of the top screen.

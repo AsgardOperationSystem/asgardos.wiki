@@ -5,8 +5,6 @@ SSH. For connected headphones it shows their battery and the codec they play ove
 You can reach the same pages from inside a game. This page covers pairing, connecting, forgetting, battery and codec,
 Bluetooth while the screens are off, and what to do when something doesn't connect.
 
-Marks used here: **new** means built and tested on a computer, but not yet confirmed on a real Thor.
-
 Bluetooth lives in **Settings > Hardware > Network > Bluetooth**.
 
 ## How to turn Bluetooth on or off
@@ -24,9 +22,6 @@ below it while it's on. **Airplane mode** in the [Thor Panel](Thor-Panel) also t
 4. Pick it from the list. Each device shows its type: **Controller** or **Audio**.
 5. Wait: "This can take up to a minute". When it's done, you're back on the Bluetooth page.
 
-Checked on a Thor with a pair of Bluetooth headphones: paired, connected, and sound heard. Pairing a controller from
-this page hasn't been tried yet.
-
 ## How to connect, disconnect or forget a device
 
 Pick the device in the Bluetooth list to open its page:
@@ -42,11 +37,9 @@ The list shows each device as **Paired**, or **Connected** with its codec and ba
 A connected device that reports its battery shows it in the list and on its page (**Battery**).
 
 - **Headphones** send their battery level over the hands-free profile (HFP). Asgard reads it through BlueZ, the Linux
-  Bluetooth service. Checked on a Thor with one pair of headphones. Some headphones report it a few seconds after
-  connecting.
+  Bluetooth service. Some headphones report it a few seconds after connecting.
 - **Bluetooth LE devices** report it through BlueZ too.
-- **DualSense, DualShock 4 and Switch Pro controllers** report it through their Linux drivers. Controller battery
-  hasn't been tried on a Thor yet.
+- **DualSense, DualShock 4 and Switch Pro controllers** report it through their Linux drivers 🧪.
 
 A device that doesn't report a battery just shows no battery row.
 
@@ -56,26 +49,25 @@ Connected headphones or speakers show the codec they play over: LDAC, aptX HD, A
 
 On the device's page, **Audio codec** ("Sound quality, or a steadier link") steps with left and right through the
 codecs the device offers, best first. The sound stops for a second or two while it switches, then comes back on the
-new codec. Your choice is kept when the headphones reconnect. Checked on a Thor.
+new codec. Your choice is kept when the headphones reconnect.
 
 Which to pick:
 - **LDAC** or **aptX HD:** best quality, if your headphones offer them and the link is clean.
 - **AAC** or **SBC:** fewer dropouts if the sound cuts out, for example at a distance.
 
-## Bluetooth from the in-game menu (new)
+## Bluetooth from the in-game menu 🧪
 
 Press Home in a game, then **Wi-Fi and Bluetooth** ("Networks, headphones, controllers") > **Bluetooth**. It's the same
 page as in Settings, drawn as the menu: pair, connect, disconnect, see battery and codec. **B** goes back to the menu.
-Built and host-tested, not yet confirmed on a Thor.
 
 ## Bluetooth while the screens are off
 
 For games that keep running with the screens off (music, for example), **Settings > Hardware > Performance >
 Bluetooth while screens off** decides what happens:
 
-- **On** (default): Bluetooth stays up, and music keeps playing in your headphones. Checked on a Thor, with no stutter.
+- **On** (default): Bluetooth stays up, and music keeps playing in your headphones.
 - **Off:** Bluetooth goes off with the screens, to save battery, and comes back with them. Headphones that were
-  connected reconnect with no button press. Checked on a Thor.
+  connected reconnect with no button press.
 
 A system or game can set its own in Hardware overrides. See [Sleep and screens off](Sleep-and-Screens-Off).
 
@@ -96,7 +88,7 @@ If it still doesn't work, collect the event log and open an issue: see
 
 ## Good to know
 
-- After headphones drop during a game, its sound moves to the speakers (checked on a Thor).
+- After headphones drop during a game, its sound moves to the speakers.
 - A game opening the microphone doesn't switch your headphones to call quality: music stays on the music codec.
-- Volume is shared by every output; Bluetooth headphones come up at the current volume (**new**, see
+- Volume is shared by every output; Bluetooth headphones come up at the current volume (see
   [Audio and EQ](Audio-and-EQ)).

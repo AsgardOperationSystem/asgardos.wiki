@@ -1,0 +1,3 @@
+cd /sdcard/Download && [ -s abl-backup/abl_a.img ] && sha256sum abl_signed-SM8550.elf | grep -q ^2a2808d12f2d494ddd2c39093bbffa90bc43402050be1a87baf6a4c37c830163 && dd if=abl_signed-SM8550.elf of=/dev/block/by-name/abl_b && sync
+cd /sdcard/Download && head -c 532480 /dev/block/by-name/abl_b | sha256sum | grep -q ^2a2808d12f2d494ddd2c39093bbffa90bc43402050be1a87baf6a4c37c830163 && dd if=abl_signed-SM8550.elf of=/dev/block/by-name/abl_a && sync
+cd /sdcard/Download && for s in a b; do head -c 532480 /dev/block/by-name/abl_$s | sha256sum | grep -q ^2a2808d12f2d494ddd2c39093bbffa90bc43402050be1a87baf6a4c37c830163 && echo abl_$s OK || echo abl_$s BAD; done > abl-flash-result.txt

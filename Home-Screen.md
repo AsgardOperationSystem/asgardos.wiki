@@ -115,11 +115,9 @@ Tap it to open it. Then tap an item, or use the d-pad and **A**. **B** closes it
 
 These act straight away, with no "are you sure?" step. If you want a confirmation, use **Settings → Power** instead, which asks before restarting or powering off.
 
-## The Settings button
+## The Settings button 🧪
 
 The round gear button next to the power button opens Settings by touch. **+** opens Settings too. See [Settings Overview](Settings-Overview).
-
-> This button is new and hasn't been checked on a Thor yet.
 
 ## Using touch
 

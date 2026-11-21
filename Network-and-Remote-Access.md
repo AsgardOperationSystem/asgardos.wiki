@@ -30,8 +30,7 @@ If the password is wrong, the row says "Could not connect", and you can pick the
 the network you're on. The Thor remembers the network you joined and its password, and you can also set them in
 [asgard.yml](Asgard-yml).
 
-During a game, the in-game menu's Wi-Fi and Bluetooth tile opens the same pages. That tile is new and not yet confirmed
-on a Thor.
+During a game, the in-game menu's Wi-Fi and Bluetooth tile opens the same pages 🧪.
 
 ## How to connect to a PC with a USB cable
 
@@ -78,10 +77,7 @@ home and off elsewhere. The `root` login with the root password works too.
 2. On your PC, open `http://<thor-ip>:8384` and log in as `root` with the root password.
 3. Add your other devices and choose the folders to share, such as your saves, in Syncthing's own web page.
 
-## How to use a VPN
-
-All three are new in Settings: their background services were checked on a Thor, but signing in and joining from
-Settings are not yet confirmed there.
+## How to use a VPN 🧪
 
 ### Tailscale
 

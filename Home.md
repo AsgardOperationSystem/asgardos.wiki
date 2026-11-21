@@ -3,13 +3,14 @@
 Asgard OS is a Linux gaming OS for the **AYN Thor**: both screens used, its own frontend (Asgard Home), and the
 emulators set up for the Thor's hardware. It's a fork of [ROCKNIX](https://rocknix.org).
 
-These pages are for people using Asgard on a Thor. They say how to do things, and how sure we are that each one works:
-a feature marked **new** is built and tested on a computer but not yet confirmed on a real Thor. What works today, in
-one table, is in the [feature list](https://github.com/AsgardOperationSystem/asgardos/blob/main/docs/features.md); what Asgard
-promises is in [SPEC.md](https://github.com/AsgardOperationSystem/asgardos/blob/main/SPEC.md).
+These pages say how to use Asgard on a Thor. What works today, feature by feature, is in the
+[feature list](https://github.com/AsgardOperationSystem/asgardos/blob/main/docs/features.md); what Asgard promises is
+in [SPEC.md](https://github.com/AsgardOperationSystem/asgardos/blob/main/SPEC.md).
 
-> **Experimental.** Asgard is built and tested by one person on one AYN Thor Pro. Read [Install](Install) whole,
-> including its recovery section, before you start.
+Marks on these pages: ✅ works, ⚠️ works with a limit, 🧪 new and not yet confirmed on a Thor.
+
+> **Experimental.** Asgard is an early, small project. Read [Install](Install) whole, including its recovery section,
+> before you start.
 
 <a href="images/home-consoles.jpg"><img src="images/home-consoles.jpg" width="440" alt="Asgard Home on both screens"></a>
 <a href="images/settings-hardware.jpg"><img src="images/settings-hardware.jpg" width="440" alt="Settings > Hardware"></a>
@@ -58,8 +59,8 @@ promises is in [SPEC.md](https://github.com/AsgardOperationSystem/asgardos/blob/
 | [Bluetooth](Bluetooth) | Headphones and controllers, their battery and codec |
 | [Troubleshooting and logs](Troubleshooting-and-Logs) | Logs, common problems, known issues, reporting a bug |
 
-**About the pictures:** they come from a Thor running Asgard, rendered by Asgard Home itself. The network name, IP
-address and Bluetooth device in them are examples; on your Thor they show your own.
+**About the pictures:** the network name, IP address and Bluetooth device in them are examples; your Thor shows your
+own.
 
 Found a mistake on a page, or something that doesn't work as written?
 [Open an issue](https://github.com/AsgardOperationSystem/asgardos/issues).

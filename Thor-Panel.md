@@ -2,7 +2,7 @@
 
 The Thor Panel is the device's quick menu, opened with the **AYN button** at any time, in Home or in the middle of a game. It shows how the Thor is doing (frame rate, temperature, clocks, power, memory) and lets you change common settings without leaving the game. Its layout follows AYN's Android panel. The Home button's [in-game menu](In-Game-Menu) controls the game; this panel controls the device.
 
-> The Thor Panel is 🧪: it was rebuilt in Asgard Home's style, and touch and the live toggles haven't been checked on a Thor yet.
+> The Thor Panel is 🧪: new, not yet confirmed on a Thor.
 
 ## How to open and close it
 
@@ -83,7 +83,7 @@ These are the same settings as **Settings → Hardware → Audio → Volume** an
 
 ## The volume and brightness overlay
 
-When you change the volume or brightness with the Thor's buttons, a small slider appears at the top of the top screen for about a second and a half, above any game. It shows what changed (volume or brightness) and the new level. This overlay is ✅ checked on a Thor.
+When you change the volume or brightness with the Thor's buttons, a small slider appears at the top of the top screen for about a second and a half, above any game. It shows what changed (volume or brightness) and the new level.
 
 ## Good to know
 

@@ -1,12 +1,11 @@
 # Supported emulators
 
 Asgard ships every system ROCKNIX supports, about 140 of them, with standalone emulators and RetroArch cores. This page
-summarises the ones in common use on the Thor: which emulator runs a system by default, what else you can pick, how
-well it's been checked, and what to watch out for. For every system's ROM folder, file extensions and cores, see the full
+summarises the ones in common use on the Thor: which emulator runs a system by default, what else you can pick, its
+status, and what to watch out for. For every system's ROM folder, file extensions and cores, see the full
 list:
 [docs/supported-emulators.md](https://github.com/AsgardOperationSystem/asgardos/blob/main/docs/supported-emulators.md).
 
-Status marks: ✅ checked on a real Thor · 🧪 built, not yet checked on a Thor · ⚠️ works with a limit or workaround.
 **Menu** is what the Home button's in-game menu offers in that emulator: **Full** (quick save/load and the emulator's own
 items), **Resume / Quit**, or **Its own** (the emulator opens its own menu instead). See [In-game menu](In-Game-Menu).
 
@@ -18,15 +17,15 @@ items), **Resume / Quit**, or **Its own** (the emulator opens its own menu inste
 | Game Boy Advance | RetroArch (mGBA) | NanoBoyAdvance, mednafen, gpSP, SkyEmu and more | ✅ | Full | NanoBoyAdvance has no cheats; use RetroArch's mGBA for those. |
 | NES / SNES | RetroArch (Nestopia / Snes9x) | Mesen, FCEUmm, bsnes, mednafen, ares and more | ✅ | Full | |
 | Nintendo 64 | RetroArch (Mupen64Plus-Next) | gopher64, mupen64plus, ares | ✅ | Full | |
-| Nintendo DS | melonDS | DraStic, DSperate, RetroArch cores | ✅ | Resume / Quit | melonDS uses both screens, one window each. RetroArch's DS cores span both screens (checked, more testing to come). DraStic and SkyEmu show one window, on the top screen. |
-| Nintendo 3DS | Azahar | | ⚠️ | Full | Screens, layout, HD textures, Force 60 Hz and gyro. Alpha Sapphire freezes the Thor at auto resolution: use 2×. |
+| Nintendo DS | melonDS | DraStic, DSperate, RetroArch cores | ✅ | Resume / Quit | melonDS uses both screens, one window each. RetroArch's DS cores span both screens. DraStic and SkyEmu show one window, on the top screen. |
+| Nintendo 3DS | Azahar | | ⚠️ | Full | Screens, layout, HD textures, Force 60 Hz and gyro. Some games freeze the Thor at auto resolution: use 2×. |
 | GameCube / Wii | Dolphin | RetroArch (Dolphin) | ✅ | Resume / Quit | Dolphin can't be paused from the menu. |
 | Switch | Eden | Eden Duo | ✅ | Full | Docked mode, speed limit, overlay. `.nsz` files aren't supported. Eden Duo shows live companion windows on the bottom screen. Switch games default to 60 Hz on the top screen 🧪. |
 | PlayStation 2 | ARMSX2 | AetherSX2 | ✅ | Its own | |
 | PSP | PPSSPP | RetroArch (PPSSPP) | 🧪 | Its own | |
 | Dreamcast | Flycast | RetroArch (Flycast) | 🧪 | Its own | |
 
-Other systems in the image with a standalone emulator as default, not individually checked on Asgard: PlayStation 3
+Other systems in the image with a standalone emulator as default 🧪: PlayStation 3
 (RPCS3), PS Vita (Vita3K), Wii U (Cemu), Saturn (Yaba Sanshiro), Xbox (xemu), Sega Model 3 (Supermodel), Naomi and
 Atomiswave (Flycast), Laserdisc (Hypseus Singe), DOOM (GZDoom), ScummVM, OpenBOR and iOS (touchHLE). PlayStation 1 and
 most older systems run on RetroArch by default.
@@ -35,7 +34,7 @@ most older systems run on RetroArch by default.
 
 | What | Runs with | Status | Menu | Good to know |
 |---|---|---|---|---|
-| Steam | Steam's ARM64 client | ✅ | Full | x86 games through FEX and Proton, in a window on the top screen. Can't be paused. Checked with Baba Is You, Hollow Knight and Undertale. |
+| Steam | Steam's ARM64 client | ✅ | Full | x86 games through FEX and Proton, in a window on the top screen. Can't be paused. |
 | PC (`.desktop` apps) | Their own command | 🧪 | Resume / Quit | Steam plus native apps. |
 | Wind Waker HD | ZeldaWWHDRecomp | ✅ | Its own | Wii U GamePad window on the bottom screen. |
 | Dusklight | Twilight Princess port | ✅ | Resume / Quit | Companion on the bottom screen. |
@@ -63,7 +62,7 @@ Every console can use any emulator or core it lists, set for the whole console o
 
 ## Good to know
 
-- Every ROCKNIX system is in the image, but only the ones in the tables above have been used and checked on Asgard.
+- Every ROCKNIX system is in the image. Systems not in the tables above are 🧪.
 - Put games in the system's folder under `/storage/roms/` (the folder names are in the
   [full list](https://github.com/AsgardOperationSystem/asgardos/blob/main/docs/supported-emulators.md)). Only systems
   with games show in Asgard Home. See [Library and games](Library-and-Games).

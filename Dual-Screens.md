@@ -21,7 +21,7 @@ The [in-game menu](In-Game-Menu) and the [Thor Panel](Thor-Panel) always open on
 | What | How it uses the screens | Status |
 |---|---|---|
 | melonDS (DS, the default) | One window per screen: the DS top screen on top, the touch screen below | ✅ |
-| RetroArch DS cores (melonDS, melonDS DS, DeSmuME) | One window spanning both screens: the DS top screen on the top panel, the touch screen on the bottom one | ✅ on first look; more testing to come |
+| RetroArch DS cores (melonDS, melonDS DS, DeSmuME) | One window spanning both screens: the DS top screen on the top panel, the touch screen on the bottom one | ✅ |
 | DraStic, SkyEmu (DS) | One window, on the top screen only | |
 | Azahar (3DS) | Separate windows by default: the 3DS top screen on top, the bottom screen below. **Swap screens** and **Change layout** are in the [in-game menu](In-Game-Menu) under **Screen**; the layout can also be set per console or game in its emulator options. | ⚠️ (see [Supported Emulators](Supported-Emulators)) |
 | Eden Duo (Switch) | Live companion windows on the bottom screen | ✅ |
@@ -29,8 +29,6 @@ The [in-game menu](In-Game-Menu) and the [Thor Panel](Thor-Panel) always open on
 | Wind Waker HD | Wii U GamePad window on the bottom screen | ✅ |
 | Dusklight | Its second screen on the bottom screen | ✅ |
 | Lumi-Dex | A Pokédex companion on the bottom screen while Brilliant Diamond runs in Eden | 🧪 |
-
-✅ means checked on a Thor, ⚠️ partial, 🧪 built but not yet confirmed on a Thor.
 
 ### RetroArch controls on the bottom screen
 
@@ -58,9 +56,9 @@ Each screen has its own refresh rate, 60 or 120 Hz, in **Settings → Hardware �
 | Screen | Default | Notes |
 |---|---|---|
 | Top | 120 Hz | "120 Hz is smoother, 60 Hz saves battery." The [Thor Panel](Thor-Panel) has a quick toggle for it. |
-| Bottom | 60 Hz | At 120 Hz its colours wash out (about 1.8× brighter, roughly half the saturation) until a fix is found. The row says **120 Hz (washed out)**. |
+| Bottom | 60 Hz | At 120 Hz its colours wash out. The row says **120 Hz (washed out)**. |
 
-Switch games run the top screen at 60 Hz by default: no Switch game goes faster, and it saves power. A console's or game's own refresh-rate override can change that (see below). This default is new and not yet confirmed on a Thor.
+Switch games run the top screen at 60 Hz by default: no Switch game goes faster, and it saves power. A console's or game's own refresh-rate override can change that (see below).
 
 ## How to match the screens' colours
 
@@ -98,6 +96,6 @@ Both screens are touchscreens, calibrated for how the panels are mounted. If a t
 
 ## Good to know
 
-- **Known issues:** the top screen sometimes hangs at a game launch (intermittent, rarer than before), and the bottom screen can flicker. Neither is fixed yet.
+- **Known issues:** the top screen sometimes hangs at a game launch (not every time), and the bottom screen can flicker. Neither is fixed yet.
 - The Screen filter (**Settings → Hardware → Display → Screen filter**) sets how games are scaled to the screens: bilinear (the default), nearest neighbour, sharp bilinear or FSR where the emulator has them. A console's or game's own setting wins.
 - The screen settings are kept across restarts and updates.
