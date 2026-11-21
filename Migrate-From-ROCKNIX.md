@@ -41,6 +41,10 @@ supported.
 
 Asgard boots only through **OpenABL**. Hold **Vol-** while powering on:
 
+<a href="images/openabl-menu.jpg"><img src="images/openabl-menu.jpg" width="480" alt="The OpenABL menu"></a>
+
+*OpenABL v1.2's menu, drawn by OpenABL's own simulator with a Thor's details.*
+
 - **The OpenABL menu opens** (an *OpenABL* title, **Boot mode** and **Boot source** settings): go to path A or B.
 - **ROCKNIX's older menu opens** (*Switch boot mode*, *Set Device Model*), or no menu at all: go to path C first.
 
@@ -48,7 +52,9 @@ Asgard boots only through **OpenABL**. Hold **Vol-** while powering on:
 
 1. Back up ROCKNIX's `/storage` to a computer first (Samba share or `scp`): at least `roms`, `.config` and your saves.
 2. Write the Asgard image to a **second** SD card: [Install, step 4](Install#4-write-the-card).
-3. Boot it from the OpenABL menu: **Boot source** *SD card*, then **Start**. **Boot source** *Internal* goes back to
+3. Boot it from the OpenABL menu: **Boot source** *SD card*, then **Start**.
+
+   <a href="images/openabl-boot-source-sd.jpg"><img src="images/openabl-boot-source-sd.jpg" width="480" alt="Boot source set to SD card"></a> **Boot source** *Internal* goes back to
    ROCKNIX.
 
 > 🧪 With Linux on internal storage, Asgard on a card can take ROCKNIX's internal `STORAGE` partition as its game

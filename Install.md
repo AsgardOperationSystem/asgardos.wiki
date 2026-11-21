@@ -118,9 +118,19 @@ The card gets two partitions: `ASGARDSD` (boot files) and `STORAGESD` (settings,
 ## 5. Boot the card
 
 1. Put the card in the Thor while it's off.
-2. Hold **Vol-** and press **Power**: the OpenABL menu opens. **Vol+ / Vol-** move, **Power** selects. If it asks for a
-   **Device model**, choose the AYN Thor.
-3. Set **Boot source** to *SD card*, then **Start**.
+2. Hold **Vol-** and press **Power**: the OpenABL menu opens. **Vol+ / Vol-** move, **Power** selects.
+
+   <a href="images/openabl-menu.jpg"><img src="images/openabl-menu.jpg" width="560" alt="The OpenABL menu: Start Linux, and the Thor's chip, memory and model"></a>
+
+   *OpenABL v1.2's menu, drawn by OpenABL's own simulator with a Thor's details.*
+
+3. If it asks for a **Device model**, choose **AYN Thor**.
+
+   <a href="images/openabl-device-model.jpg"><img src="images/openabl-device-model.jpg" width="560" alt="Device model: AYN Thor"></a>
+
+4. Scroll down to **Boot source** and press **Power** until it says *SD card*. Then scroll up to **Start Linux**.
+
+   <a href="images/openabl-boot-source-sd.jpg"><img src="images/openabl-boot-source-sd.jpg" width="560" alt="Boot source set to SD card"></a>
 
 | At power-on | What happens |
 |---|---|
@@ -175,10 +185,15 @@ bootloader.
 
 From mildest to worst:
 
+<a href="images/openabl-no-linux.jpg"><img src="images/openabl-no-linux.jpg" width="480" alt="Couldn't boot Linux: no bootable image on the selected boot source"></a>
+
 1. **Asgard doesn't start, or you want Android:** hold **Vol+** at power-on for Android, or **Vol-** for the OpenABL
    menu (change Boot mode or Boot source, or try **Boot other slot**).
 2. **Remove Asgard from internal storage:** the OpenABL menu's **Uninstall CFW**. It also **wipes Android's data**,
    after asking twice.
+
+   <a href="images/openabl-uninstall.jpg"><img src="images/openabl-uninstall.jpg" width="440" alt="Uninstall CFW? lists the partitions it erases"></a>
+   <a href="images/openabl-uninstall-final.jpg"><img src="images/openabl-uninstall-final.jpg" width="440" alt="Erase for good? Android's data is wiped too"></a>
 3. **Back to AYN's bootloader:** boot Android (Vol+), make sure **Download/abl-backup** holds your backup, and run
    **abl-restore.sh**. It checks each image against `sha256.txt` before writing it. **Download/abl-restore-result.txt**
    must say `abl_a OK` and `abl_b OK`; anything else, don't restart and ask for help with your backup at hand.
