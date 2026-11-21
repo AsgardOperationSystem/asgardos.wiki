@@ -1,77 +1,42 @@
 # Gyro
 
-The Thor has a gyro and accelerometer, and Asgard can pass them to games for motion aiming, like tilting the console to
-aim. The sensor sits inside the Thor's audio/sensor processor (the ADSP), and it only starts when
-that processor is given some files from the Thor's own Android partitions. Those files are Qualcomm's and contain your
-unit's own sensor calibration, so Asgard can't ship them in the image. You copy them over once, then turn the gyro on
-for the games that use it.
+The Thor's gyro and accelerometer let games use motion aiming: tilt the Thor to aim. Asgard sets it up on its own;
+you just turn it on for the games that use it.
 
 ## Which games can use it
 
-The gyro is served two ways while it's on:
+- **3DS (Azahar)** and **Wii U (Cemu)**: through Asgard's motion server (DSU / cemuhook), set up for you.
+- **Dolphin** can read the same server, but you point it there yourself (`127.0.0.1`, port `26760`).
+- **Steam and SDL games**: as the motion sensor of the virtual DualSense 🧪.
 
-- As a **DSU (cemuhook) motion server** on the Thor itself. Azahar (3DS) is set up to use it automatically whenever the
-  gyro is running. Cemu (Wii U) ships with this server set as its motion source. Dolphin can read a DSU server too, but
-  the image doesn't set that up for you.
-- As the motion sensor of the **virtual DualSense** that games see, for Steam Input and SDL games 🧪.
+## Setup: none 🧪
 
-## How to set it up
+The sensor needs files that only Android has: Qualcomm's DSP libraries and your unit's own calibration, which Asgard
+can't ship. Android stays on the Thor next to Asgard, so at the first boot Asgard reads them from Android's partitions
+(read-only, Android is never changed) and keeps a copy in `/storage/.config/asgard/sensors-root/`. This is new in
+Asgard 0.0.1: on an older build, copy that folder over by hand as the developer docs below describe.
 
-You need these from the Thor's Android side (Android stays installed alongside Asgard):
-
-| Copy | From |
-|---|---|
-| `hexagonrpc.json` | The configuration file of hexagonrpcd, the program that serves the files to the sensor processor |
-| `dsp/` | The Thor's `dsp_a` partition |
-| `vendor/etc/sensors` | Android's vendor partition |
-| `vendor/lib/rfsa/adsp` | Android's vendor partition |
-| `odm/etc` | Android's odm partition |
-| `persist/sensors` | Android's persist partition; this must be a writable copy |
-| `socinfo/` | The chip's identification information |
-
-1. Gather the files above into one folder on your PC, keeping these relative paths.
-2. Copy that folder to the Thor as `/storage/.config/asgard/sensors-root/`. Over Samba, that's the **config** share,
-   folder `asgard`, new folder `sensors-root`. Files or SSH work too.
-3. Restart the Thor. The sensor service starts only when `sensors-root/hexagonrpc.json` is there, so nothing happens
-   (and nothing breaks) until the files are in place.
-4. Turn the gyro on for a game (below) and try it.
-
-There's no guided tool for collecting these files yet, and the exact steps to pull them out of Android depend on your
-setup (reading these partitions may need root access in Android). The developer docs'
+If you removed Android, copy that folder from a backup instead; the developer docs'
 [Gyro: ADSP sensors root](https://github.com/AsgardOperationSystem/asgardos/blob/main/docs/development.md#gyro-adsp-sensors-root)
-section is the reference list. Never share your copy: it holds your unit's calibration.
+list what's in it. Never share it: it holds your unit's calibration.
 
-## How to turn the gyro on for a game
+## Turn it on for a game
 
-The gyro is off for every game unless you turn it on, because it keeps the sensor processor awake and costs battery.
+<a href="images/hardware-overrides.jpg"><img src="images/hardware-overrides.jpg" width="640" alt="Hardware overrides, with Gyro (motion sensors)"></a>
 
-For one game:
+It's off by default, because it keeps a sensor processor awake and costs battery.
 
-1. In the game list, press **Start (+)** on the game (or Select (−) > Game settings).
-2. Emulator options > **Hardware overrides** > **Gyro (motion sensors)** > `On`.
+- **One game:** **+** on the game > Emulator options > **Hardware overrides** > **Gyro (motion sensors)** > On.
+- **A whole console:** Settings > Library > Consoles > *console* > Emulator options > Hardware overrides > **Gyro**.
 
-For every game on a console (for example all 3DS games):
+A game's setting beats its console's ([Hardware overrides](Hardware-Overrides)). The gyro runs only while that game
+runs.
 
-1. Settings > Library > Consoles > *console* > Emulator options > Hardware overrides > **Gyro (motion sensors)** >
-   `On`.
-
-A game's own setting wins over its console's. Set a game to `Off` to leave it out. More on how this layering works:
-[Hardware overrides](Hardware-Overrides).
-
-The gyro runs only while that game runs, and stops when it ends.
-
-## The gyro in Asgard Home
-
-<a href="images/settings-performance.jpg"><img src="images/settings-performance.jpg" width="640" alt="Settings > Hardware > Performance, with the Gyro switch"></a>
-
-Settings > Hardware > Performance > **Gyro** turns the motion sensors on while you're in the menu. It doesn't affect
-games: they use their own Gyro setting. Leave it off unless you need it; it uses more battery.
+**Settings > Hardware > Performance > Gyro** turns it on in Home's menus only; games use their own setting.
 
 ## Good to know
 
-- Without `sensors-root/`, the sensor service simply doesn't start, and turning a Gyro row on has no effect.
-- If the axes feel wrong in a game, the mapping can be changed with `asgard.motion_map` in `system.cfg` (default
-  `-y,z,-x`). The DualSense side has its own, `asgard.motion_map_pad` 🧪.
-- The sensor service is stopped for sleep. If the gyro stops working after a sleep, see [Troubleshooting and logs](Troubleshooting-and-Logs); the service's log is
-  `/var/log/thor-sensorspd.log`.
-- Battery: while the gyro runs, the sensor processor stays busy and uses more power. See [Battery life](Battery-Life).
+- Axes wrong in a game? Set `asgard.motion_map` in `system.cfg` (default `-y,z,-x`); the DualSense has its own,
+  `asgard.motion_map_pad` 🧪.
+- Gyro gone after a sleep? See [Troubleshooting and logs](Troubleshooting-and-Logs). Logs:
+  `/var/log/thor-sensorspd.log`, and `/var/log/asgard-sensors-root.log` for the first-boot setup.
