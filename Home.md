@@ -20,6 +20,7 @@ Marks on these pages: ✅ works, ⚠️ works with a limit, 🧪 new and not yet
 | Page | What's in it |
 |---|---|
 | [Install](Install) | From a stock Thor: OpenABL from Android, the SD card, internal storage, updates, recovery |
+| [Updates](Updates) | New releases from GitHub, downloaded and installed on the Thor |
 | [Migrate from ROCKNIX](Migrate-From-ROCKNIX) | Already on ROCKNIX: what to keep, how to switch |
 | [First boot](First-Boot) | What happens on a fresh card, and the first things to set up |
 | [asgard.yml](Asgard-yml) | Your Wi-Fi, logins, keys and calibration in one file, outside the image |

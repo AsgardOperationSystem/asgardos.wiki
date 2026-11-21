@@ -184,7 +184,7 @@ Details: [Calibration](Calibration).
 | Device | AYN Thor. |
 | Library | How many systems are in the library. |
 | Emulators | Each shipped emulator and its version. |
-| Install update / Updates | Installs an update copied to `/storage/.update` (the Thor restarts), or says how to add one. See [Install](Install). |
+| Updates | Checks GitHub for a new release, downloads it and installs it (the Thor restarts). A `.tar` copied to `/storage/.update` shows here as **Install update**. See [Updates](Updates). |
 | Debug | Sleep audit, Controller wake fix, Controller wake fix log and Sleep experiment, for tracking down battery drain in sleep. See [Troubleshooting and logs](Troubleshooting-and-Logs). |
 
 ## Power

@@ -170,6 +170,8 @@ still boot. With *Auto*, internal storage is tried first.
 
 ## Updating
 
+From 0.0.2 the Thor downloads and installs updates by itself: see [Updates](Updates). By hand:
+
 <a href="images/settings-about.jpg"><img src="images/settings-about.jpg" width="560" alt="Settings > About, where Install update appears"></a>
 
 1. Download the update, `AsgardOS-SM8550.aarch64-<version>.tar` and its `.sha256`, from the

@@ -7,6 +7,7 @@
 - [asgard.yml](Asgard-yml)
 - [Network and remote access](Network-and-Remote-Access)
 - [Storage and files](Storage-and-Files)
+- [Updates](Updates)
 
 **Using Asgard**
 - [Home screen](Home-Screen)
