@@ -15,18 +15,26 @@ shows, and drop your games in.
 
 ## How to open it
 
-1. On the Thor: **Settings → Hardware → Network → Library Manager**. The **Address** row shows something like
-   `http://192.168.1.30:8467`.
-2. In the browser, go to that address.
+There are three ways to open the same page. Pick whichever suits your browser.
+
+| Way | Address | Works in |
+|---|---|---|
+| **The website** | [asgardoperationsystem.github.io/asgard-library-manager](https://asgardoperationsystem.github.io/asgard-library-manager/) | Chrome and Edge (version 142 or later) |
+| **The Thor's own copy** | `http://<the Thor's address>:8467` | Every browser |
+| **A downloaded copy** | [`index.html`](https://github.com/AsgardOperationSystem/asgard-library-manager/blob/main/index.html), saved and double-clicked | Every browser |
+
+The Thor's address is on the Thor: **Settings → Hardware → Network → Library Manager**, the **Address** row, something
+like `http://192.168.1.30:8467`.
 
 <a href="images/library-manager-connect.png"><img src="images/library-manager-connect.png" width="640" alt="The Library Manager asking for the Thor's address"></a>
 
-If it asks for the Thor's address, type the number from the Address row (`192.168.1.30`; the `:8467` is added for
+On the website or a downloaded copy, type the number from the Address row (`192.168.1.30`; the `:8467` is added for
 you) and press **Connect**.
 
-You can also download the page and open it from your computer: save
-[`index.html`](https://github.com/AsgardOperationSystem/asgard-library-manager/blob/main/index.html) and double-click
-it. It asks for the Thor's address and works the same way.
+- **Chrome and Edge** ask once whether the site may "look for and connect to devices on your local network". Choose
+  **Allow**. If you blocked it by mistake, allow it again from the icon at the left of the address bar.
+- **Firefox and Safari** don't let a website reach devices on your network. The page says so and shows a button,
+  **Open http://…:8467/**, that opens the Thor's own copy instead. Bookmark that one.
 
 ## How to pair a browser
 
@@ -116,7 +124,8 @@ the Thor: see [Library and games](Library-and-Games#how-to-get-art-and-details).
 | **Another browser is pairing with this Thor right now** | Finish or cancel the other one, or wait two minutes for its code to run out. |
 | **Too many wrong codes: wait a moment** | Wait the time it says, then press **Connect** again. |
 | A game uploaded but doesn't show in Home | Its file type isn't one that console takes (the page asks before uploading it). See [Library and games](Library-and-Games#folder-names). |
-| A page on a website can't connect | Browsers don't let an `https://` page reach a device on your network. Use the Thor's own address, or the downloaded `index.html`. |
+| **Can't reach the Thor** on the website, in Chrome or Edge | Allow local network access (the icon at the left of the address bar), and check the browser is version 142 or later. Or use the Thor's own copy. |
+| The website offers **Open http://…:8467/** | Your browser (Firefox, Safari) doesn't let a website reach the Thor. Press it: the Thor's own copy works the same. |
 
 ## For the curious
 
