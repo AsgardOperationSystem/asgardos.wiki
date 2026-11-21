@@ -20,6 +20,8 @@ again.
 
 ## How to choose a console's emulator and core
 
+<a href="images/settings-console.jpg"><img src="images/settings-console.jpg" width="640" alt="A console's page: emulator, core, Emulator options"></a>
+
 <a href="images/settings-consoles.jpg"><img src="images/settings-consoles.jpg" width="640" alt="Settings > Library > Consoles"></a>
 
 1. Open Settings > **Library** > **Consoles** (or General > **Emulator options**: it's the same list). Each console shows

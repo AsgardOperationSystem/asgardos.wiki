@@ -22,6 +22,10 @@ everything is off on a fresh install. Bluetooth is on the same page: see [Blueto
 
 ## How to connect to Wi-Fi
 
+<a href="images/settings-wifi.jpg"><img src="images/settings-wifi.jpg" width="640" alt="Settings > Hardware > Network > Wi-Fi: networks found"></a>
+
+<a href="images/wifi-password.jpg"><img src="images/wifi-password.jpg" width="640" alt="Typing a network's password with the on-screen keyboard"></a>
+
 1. Settings > Hardware > Network > **Wi-Fi**.
 2. Turn **Wi-Fi** on.
 3. **Scan for networks**, pick yours, type its password on the on-screen keyboard.

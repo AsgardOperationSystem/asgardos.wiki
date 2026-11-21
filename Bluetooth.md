@@ -14,6 +14,8 @@ below it while it's on. **Airplane mode** in the [Thor Panel](Thor-Panel) also t
 
 ## How to pair headphones, speakers or a controller
 
+<a href="images/bluetooth-pair.jpg"><img src="images/bluetooth-pair.jpg" width="640" alt="Pair a new device: looking for devices"></a>
+
 <a href="images/settings-bluetooth.jpg"><img src="images/settings-bluetooth.jpg" width="640" alt="Settings > Hardware > Network > Bluetooth"></a>
 
 1. Turn Bluetooth on.

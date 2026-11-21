@@ -17,6 +17,8 @@ Without the web API key, games still unlock achievements, but the Trophies tab s
 
 ## How to sign in on the Thor
 
+<a href="images/ra-sign-in.jpg"><img src="images/ra-sign-in.jpg" width="640" alt="Typing your RetroAchievements username"></a>
+
 1. Open **Settings → Achievements**.
 2. Pick **Account**. Type your RetroAchievements username with the on-screen keyboard, then your password. This also switches **RetroAchievements** on.
 3. Pick **Web API key** and type (or paste) your key. The row says **Set** once it's there.

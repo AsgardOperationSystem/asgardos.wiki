@@ -45,6 +45,8 @@ More: [Settings overview](Settings-Overview).
 
 ## How to connect to Wi-Fi
 
+<a href="images/wifi-password.jpg"><img src="images/wifi-password.jpg" width="640" alt="Typing a network's password with the on-screen keyboard"></a>
+
 1. Open Settings > **Hardware** > **Network** > **Wi-Fi**.
 2. Turn **Wi-Fi** on.
 3. Choose **Scan for networks**, pick yours, and type its password.

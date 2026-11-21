@@ -110,6 +110,9 @@ install can be on the same Thor, and each one boots its own partitions and never
 
 <a href="https://github.com/OpenHandheldCollective/OpenABL/blob/main/Docs/main-menu.png"><img src="https://github.com/OpenHandheldCollective/OpenABL/raw/main/Docs/main-menu.png" width="560" alt="The OpenABL menu (OpenABL documentation, GPL-3.0, shown on another handheld)"></a>
 
+*OpenABL's menu as pictured in OpenABL's own documentation (GPL-3.0), taken on a Retroid Pocket 5 with an older
+version: on the Thor, the right-hand panel shows the Thor's own chip (SM8550), memory and model.*
+
 1. Put the card in the Thor while it's off.
 2. Hold **Vol-** while powering on to open the OpenABL menu.
 3. Set **Boot mode** to *Linux* and **Boot source** to *SD card* (or *Auto*, which tries internal storage first), then
