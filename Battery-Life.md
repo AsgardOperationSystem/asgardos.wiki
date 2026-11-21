@@ -1,159 +1,75 @@
 # Battery life
 
-The Thor's battery goes to four things: the two OLED screens, the CPU, the GPU, and whatever stays on in the
-background (radios, fan, stick lights, sensors). Asgard gives you a setting for each one, and lets you limit only the
-games that need it, so a 2D game can run cool and slow while a Switch game keeps full speed. This page lists every
-lever, how to read the battery report, how the charge limit works, and what to expect from sleep.
+The battery goes to the screens, the CPU, the GPU, and whatever stays on (radios, fan, lights, gyro). Asgard has a
+setting for each, and lets you limit only the games that need it.
 
-## What uses the battery
-
-| Part | What raises it | Lever |
+| Part | Lever | Where |
 |---|---|---|
-| Screens | Brightness, 120 Hz, both screens on | Brightness, refresh rate, X (screens off), idle timeout |
-| CPU | Higher clocks, more cores online | CPU cap per core type, per system or game |
-| GPU | Higher clocks, demanding 3D games | GPU cap, per system or game |
-| Radios | Wi-Fi and Bluetooth on | Turn them off, or off while the screens are off |
-| Fan | Sport mode or a high fixed speed | Fan mode |
-| Extras | Gyro (keeps a sensor processor awake), stick lights | Leave them off unless a game needs them |
+| Screens | Brightness, 60 Hz, screens off | Settings > Hardware > **Display** |
+| CPU, GPU | Caps per core type, per game | Settings > Hardware > **Performance**, Hardware overrides |
+| Radios | Off, or off with the screens | Settings > Hardware > **Network**, Thor Panel |
+| Fan | Quiet / Smart / Sport, fixed speeds | Settings > Hardware > **Performance** |
+| Extras | Gyro, stick lights: leave off | |
 
-## How to cap the CPU and GPU
+## CPU and GPU
 
 <a href="images/settings-performance.jpg"><img src="images/settings-performance.jpg" width="640" alt="Settings > Hardware > Performance: the menu's CPU and GPU caps and the fan"></a>
 
-The Thor has three kinds of CPU core. You can cap each kind at 25–100 % of its top clock, or switch it off.
+Three core types (little A510, big A715/A710, prime X3), each capped at 25–100 % or Off, plus the GPU.
 
-| Core type | Settings label | Cores |
-|---|---|---|
-| Little | Little core (A510) | 3× Cortex-A510. The first one always stays on. |
-| Big | Big cores (A715/A710) | 2× A715 + 2× A710 |
-| Prime | Prime core (X3) | 1× Cortex-X3 |
+- **In Home:** the "· menu" rows in **Settings > Hardware > Performance**.
+- **In games:** stock clocks unless you set a cap, or **Auto**, in the system's or game's
+  [Hardware overrides](Hardware-Overrides).
+- **While playing:** Home > **Performance > CPU and GPU** ([in-game menu](In-Game-Menu)). Saved to that game.
 
-**In Asgard Home (the menus):** go to **Settings > Hardware > Performance**. The rows marked "· menu" apply only
-while you're in Asgard Home. Defaults: little 90 %, big 75 %, prime 75 %, GPU 100 %.
+<a href="images/game-menu-cpu.jpg"><img src="images/game-menu-cpu.jpg" width="465" alt="The in-game menu's CPU and GPU caps"></a>
 
-**In games:** games start at stock: every core on, full clocks. To limit a game or a whole system, set a cap in its
-**Hardware overrides** (see [Hardware overrides](Hardware-Overrides)). Per game and per system you can also pick
-**Auto**, which lowers the maximum clocks on its own to what the game needs.
+A game's setting beats its system's, which beats Settings. If a game stutters, raise its cap one step.
 
-**While playing:** press Home to open the [in-game menu](In-Game-Menu), then **Performance > CPU and GPU**. A change
-is saved to that game and applies when you leave the page. PPSSPP, ARMSX2, AetherSX2 and Flycast open their own menus, so they don't
-have this tile yet: set their caps in Settings instead.
+## Screens
 
-Good to know:
-- At least one core type always stays on; Settings won't let you switch them all off.
-- If you turn a core type back on mid-game, the game may need a restart to use it.
+<a href="images/settings-display.jpg"><img src="images/settings-display.jpg" width="640" alt="Settings > Hardware > Display"></a>
 
-## How to lower the screens' power
+- **Top screen > Refresh rate:** 60 Hz saves power. Switch games default to 60 Hz; the bottom screen too.
+- **Brightness**, and **Separate screen brightness** to dim the bottom one.
+- **X** in Home turns both screens off; **Screens off after** does it when idle.
 
-- **Refresh rate.** **Settings > Hardware > Display > Top screen > Refresh rate**: 120 Hz is smoother, 60 Hz saves
-  battery. The bottom screen already defaults to 60 Hz. The [Thor Panel](Thor-Panel) also has a 120 Hz toggle for the
-  top screen.
-- **Switch games default to 60 Hz on the top screen.** No Switch game runs faster than 60 fps, so 120 Hz would only
-  cost power. Home itself stays at 120 Hz. You can change it back per system or per game in Hardware overrides.
-- **Brightness.** **Settings > Hardware > Display > Brightness**, or the volume/brightness page of the
-  [Thor Panel](Thor-Panel). **Separate screen brightness** lets you dim the bottom screen on its own. Per game, each
-  screen's brightness can also be set in Hardware overrides.
-- **Turn the screens off.** In Asgard Home, press **X** to turn both screens off (handy while music plays or a download
-  runs). Any button wakes them and does nothing else.
-- **Idle timeout.** **Settings > Hardware > Display > Screens off after**: 2, 5 (default) or 10 minutes, or Never.
-  This is also OLED burn-in protection.
+## Fan
 
-## How to save power with the radios
-
-- Turn off Wi-Fi or Bluetooth when you don't need them: **Settings > Hardware > Network**, or **Airplane mode** in the
-  [Thor Panel](Thor-Panel).
-- For games that keep running with the screens off (music, for example), **Settings > Hardware > Performance** has
-  **Wi-Fi while screens off** and **Bluetooth while screens off**. Both are On by default. Set to Off, the radio goes
-  off when the screens go off and comes back with them; Bluetooth devices that were connected reconnect on their own.
-  See [Sleep and screens off](Sleep-and-Screens-Off).
-
-## How to set the fan
-
-**Settings > Hardware > Performance > Fan**, or the fan card in the [Thor Panel](Thor-Panel).
-
-| Mode | What it does |
-|---|---|
-| Quiet, Smart (default), Sport | A curve that follows temperature, from quietest to coolest |
-| 30 %, 50 %, 75 %, 100 % | A fixed speed. It stays set across game launches. |
-
-A faster fan uses more power and makes noise; a slower one lets the Thor run warmer. The fan's power is cut during
-sleep whatever mode you pick. Per game, set the fan in Hardware overrides.
-
-## How to limit only what you need
-
-Most battery settings can be set per system and per game, and the game's value wins over the system's, which wins over
-Settings. So you can, for example, cap every Game Boy game at low clocks and leave Switch games alone. The overrides
-last only while the game runs; Home gets its own profile back when you leave. Everything about this is on
-[Hardware overrides](Hardware-Overrides).
+**Quiet**, **Smart** (default), **Sport** follow the temperature; **30–100 %** is a fixed speed. Off during sleep.
 
 ## Quick recipes
 
-These are starting points. Try them, then check the battery report.
-
 | Situation | Try this |
 |---|---|
-| Long flight, mixed games | Top screen 60 Hz, brightness lower, Wi-Fi and Bluetooth off (Airplane mode), fan Quiet, charge to 100 % before you leave (charge limit **100%**) |
-| 2D retro (NES, SNES, Game Boy, GBA) | Per system: big cores and prime core Off or 25–50 %, GPU 25–50 %, top screen 60 Hz, fan Quiet |
-| PS1, N64, DS | Per system: big cores 50–75 %, prime core Off or low, GPU 50 %, or Auto for both |
-| Switch (Eden) | Keep the CPU at stock or Auto; top screen stays at its 60 Hz default; lower brightness; fan Smart |
-| Music with the screens off | Set the player's sleep mode to "Screens off, keep running"; Wi-Fi while screens off: Off |
-| Menus and browsing your library | The Home profile already caps the CPU; drop the top screen to 60 Hz if you stay long |
+| Long flight | Top 60 Hz, lower brightness, Airplane mode, fan Quiet, charge limit 100 % before you go |
+| 2D retro | Per system: big and prime Off or 25–50 %, GPU 25–50 %, fan Quiet |
+| PS1, N64, DS | Per system: big 50–75 %, prime low, GPU 50 %, or Auto |
+| Switch | CPU stock or Auto, lower brightness, fan Smart |
+| Music, screens off | Sleep mode "Screens off, keep running", Wi-Fi while screens off: Off |
 
-If a game stutters after a change, raise the cap one step at a time.
-
-## How to see what used the battery
+## What used the battery
 
 <a href="images/settings-battery.jpg"><img src="images/settings-battery.jpg" width="640" alt="Settings > Hardware > Battery"></a>
 
-**Settings > Hardware > Battery** ("What used it since it was unplugged") shows:
+**Settings > Hardware > Battery:** the level and draw now, and one row per activity since unplugging (Home, Sleep,
+each game) with time, % used and average current. Trust rows of several minutes or more: the gauge is coarse.
 
-- **Now:** the level, the current draw, and about how long it will last at this rate.
-- **Charging since …** while it's charging.
-- **Since unplugged …:** the level then and now.
-- One row per activity since the last unplug (Sleep, Home, each game with its emulator), with its time, % used and
-  average current.
+## Charge limit
 
-The battery gauge updates in coarse, delayed steps, so a short activity's figures don't mean much. Trust rows that
-cover several minutes or more.
+<a href="images/settings-performance-sleep.jpg"><img src="images/settings-performance-sleep.jpg" width="640" alt="Settings > Hardware > Performance: charge limit, bypass charging"></a>
 
-## How the charge limit works
-
-<a href="images/settings-performance-sleep.jpg"><img src="images/settings-performance-sleep.jpg" width="640" alt="Settings > Hardware > Performance: charge limit, bypass charging, sleep mode"></a>
-
-**Settings > Hardware > Performance > Charge limit:**
-
-| Choice | What happens |
+| Charge limit | |
 |---|---|
-| 80% (default) | Charging stops at 80 % and starts again at 75 %. At the limit the charger runs the Thor and the battery rests. |
-| 100% | Charges to 100 %, then stops and starts again at 95 %. |
-| Off | No limit: the charger's own behaviour. |
+| **80 %** (default) | Stops at 80, starts again at 75. "Not charging" at the limit is normal. |
+| **100 %** | Stops at 100, starts again at 95 |
+| **Off** | The charger's own behaviour |
 
-While the battery sits at the limit, it can read "Not charging". That's normal.
+**Bypass charging:** on the cable, run from the charger and leave the battery alone (charges only below 20 %).
 
-If the Thor sleeps on the charger below the limit, it wakes briefly to stop charging near the limit, then sleeps
-again. It may go a little past the limit.
+**Gauge recalibration** 🧪: when the gauge has drifted 5 %, the next charge goes to 100 % once, and the row says so.
 
-**Bypass charging** (same page): on the cable, the Thor runs from the charger and leaves the battery alone. It only
-charges if the battery drops below 20 %. Use it for long sessions plugged in.
+## Sleep
 
-### Gauge recalibration 🧪
-
-Kept under a limit, the battery gauge drifts: each day it counts a little more charge as "full", so the shown level
-reads low. When it has drifted 5 % since the last full charge, the next charge goes to 100 % once, and the Charge limit
-row says "The next charge goes to 100% once, to recalibrate the battery gauge". After that the limit applies again.
-This doesn't happen with bypass charging or with the limit off.
-
-## What to expect from sleep
-
-Closing the lid puts the Thor in a deep sleep. A night's sleep costs a few percent of the battery. Right after a full
-charge the gauge can make a sleep look almost free: judge sleep drain from a sleep of an hour or more, started well
-below full. More in [Sleep and screens off](Sleep-and-Screens-Off).
-
-## Good to know
-
-- Games start at full clocks unless a system or game override says otherwise. The Home profile in Settings doesn't
-  apply to games.
-- The gyro keeps a sensor processor awake. Settings says "Uses more battery" for that reason; turn it on only for games
-  that use it ([Gyro](Gyro)).
-- A game set to "Screens off, keep running" stays awake with the screens off: the big and prime cores go offline and
-  the little cores are capped, but it still uses much more than real sleep.
+A night's sleep costs a few percent. Judge it from a sleep of an hour or more, started well below full.
+See [Sleep and screens off](Sleep-and-Screens-Off).

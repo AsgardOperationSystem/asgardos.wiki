@@ -1,96 +1,54 @@
 # Bluetooth
 
-Asgard pairs and connects Bluetooth headphones, speakers and controllers from its own Settings, with no keyboard or
-SSH. For connected headphones it shows their battery and the codec they play over, and lets you switch the codec.
-You can reach the same pages from inside a game. This page covers pairing, connecting, forgetting, battery and codec,
-Bluetooth while the screens are off, and what to do when something doesn't connect.
-
-Bluetooth lives in **Settings > Hardware > Network > Bluetooth**.
-
-## How to turn Bluetooth on or off
-
-Open **Settings > Hardware > Network > Bluetooth** and switch the **Bluetooth** row. Your paired devices are listed
-below it while it's on. **Airplane mode** in the [Thor Panel](Thor-Panel) also turns the radios off.
-
-## How to pair headphones, speakers or a controller
-
-<a href="images/bluetooth-pair.jpg"><img src="images/bluetooth-pair.jpg" width="640" alt="Pair a new device: looking for devices"></a>
+Pair headphones, speakers and controllers from **Settings > Hardware > Network > Bluetooth**, or from a game's menu.
 
 <a href="images/settings-bluetooth.jpg"><img src="images/settings-bluetooth.jpg" width="640" alt="Settings > Hardware > Network > Bluetooth"></a>
 
-1. Turn Bluetooth on.
-2. Pick **Pair a new device** ("Controllers, headphones"). The Thor starts looking while this page is open.
-3. Put your device in pairing mode.
-4. Pick it from the list. Each device shows its type: **Controller** or **Audio**.
-5. Wait: "This can take up to a minute". When it's done, you're back on the Bluetooth page.
+The **Bluetooth** row turns it on or off (so does **Airplane mode** in the [Thor Panel](Thor-Panel)). Paired devices
+are listed below, with codec and battery once connected.
 
-## How to connect, disconnect or forget a device
+## Pair a device
 
-Pick the device in the Bluetooth list to open its page:
+<a href="images/bluetooth-pair.jpg"><img src="images/bluetooth-pair.jpg" width="640" alt="Pair a new device: looking for devices"></a>
 
-- **Connect** / **Disconnect.** This can take up to half a minute. If it fails, the row says why.
-- **Forget this device.** Asks first; you'll have to pair it again.
+1. **Pair a new device**.
+2. Put your device in pairing mode.
+3. Pick it from the list (**Controller** or **Audio**) and wait up to a minute.
 
-The list shows each device as **Paired**, or **Connected** with its codec and battery when known, for example
-"Connected · LDAC · battery 80%".
+## Connect, codec, forget
 
-## Headphone and controller battery
+<a href="images/bluetooth-device.jpg"><img src="images/bluetooth-device.jpg" width="640" alt="A device's page: Disconnect, Forget this device, Audio codec, Battery"></a>
 
-A connected device that reports its battery shows it in the list and on its page (**Battery**).
+Pick a device to open its page:
 
-- **Headphones** send their battery level over the hands-free profile (HFP). Asgard reads it through BlueZ, the Linux
-  Bluetooth service. Some headphones report it a few seconds after connecting.
-- **Bluetooth LE devices** report it through BlueZ too.
-- **DualSense, DualShock 4 and Switch Pro controllers** report it through their Linux drivers 🧪.
+- **Connect** / **Disconnect** (up to half a minute; a failure says why).
+- **Audio codec:** left/right steps through what the headphones offer, best first. **LDAC** or **aptX HD** sound
+  best; **AAC** or **SBC** drop out less. The choice is kept.
+- **Battery**, when the device reports it (headphones, BLE devices, DualSense, DualShock 4 and Switch Pro 🧪).
+- **Forget this device** (asks first).
 
-A device that doesn't report a battery just shows no battery row.
+## From a game 🧪
 
-## The audio codec, and how to change it
+<a href="images/game-menu-network.jpg"><img src="images/game-menu-network.jpg" width="465" alt="The in-game menu's Wi-Fi and Bluetooth tiles"></a>
 
-Connected headphones or speakers show the codec they play over: LDAC, aptX HD, AAC, SBC, or mSBC/CVSD for calls.
+Home > **Wi-Fi and Bluetooth** > **Bluetooth**: the same pages. **B** goes back to the menu.
 
-On the device's page, **Audio codec** ("Sound quality, or a steadier link") steps with left and right through the
-codecs the device offers, best first. The sound stops for a second or two while it switches, then comes back on the
-new codec. Your choice is kept when the headphones reconnect.
+## With the screens off
 
-Which to pick:
-- **LDAC** or **aptX HD:** best quality, if your headphones offer them and the link is clean.
-- **AAC** or **SBC:** fewer dropouts if the sound cuts out, for example at a distance.
-
-## Bluetooth from the in-game menu 🧪
-
-Press Home in a game, then **Wi-Fi and Bluetooth** ("Networks, headphones, controllers") > **Bluetooth**. It's the same
-page as in Settings, drawn as the menu: pair, connect, disconnect, see battery and codec. **B** goes back to the menu.
-
-## Bluetooth while the screens are off
-
-For games that keep running with the screens off (music, for example), **Settings > Hardware > Performance >
-Bluetooth while screens off** decides what happens:
-
-- **On** (default): Bluetooth stays up, and music keeps playing in your headphones.
-- **Off:** Bluetooth goes off with the screens, to save battery, and comes back with them. Headphones that were
-  connected reconnect with no button press.
-
-A system or game can set its own in Hardware overrides. See [Sleep and screens off](Sleep-and-Screens-Off).
+For games that keep running with the screens off (music): **Settings > Hardware > Performance > Bluetooth while
+screens off**. **On** (default) keeps the music playing; **Off** saves power, and headphones reconnect when the screens
+come back. See [Sleep and screens off](Sleep-and-Screens-Off).
 
 ## Troubleshooting
 
 | Problem | Try this |
 |---|---|
-| The device isn't in the list | Put it in pairing mode again, and keep the Pair a new device page open while it looks. Make sure it isn't connected to a phone. |
-| Pairing fails | Forget the device on the Thor (if it's listed) and on the device itself if it remembers pairings, then pair again. |
-| Headphones don't reconnect after sleep or screens off | Open the device's page and pick **Connect**. If it fails, the row says why. |
-| Sound cut out and moved to the speakers | The headphones dropped. Reconnect them; the game's sound follows. |
-| Sound stutters or drops | Switch the **Audio codec** to AAC or SBC. |
-| No battery shown | The device doesn't report it, or hasn't yet: wait a few seconds after connecting. |
-| No EQ on Bluetooth | Asgard doesn't apply EQ to Bluetooth. See [Audio and EQ](Audio-and-EQ). |
+| Not in the list | Pairing mode again, keep the page open, disconnect it from your phone |
+| Pairing fails | Forget it on the Thor and on the device, pair again |
+| No reconnect after sleep | Its page > **Connect** |
+| Sound moved to the speakers | The headphones dropped: reconnect them |
+| Stutters or drops | **Audio codec** > AAC or SBC |
+| No battery shown | The device doesn't report it, or not yet |
+| No EQ | Bluetooth has none ([Audio and EQ](Audio-and-EQ)) |
 
-If it still doesn't work, collect the event log and open an issue: see
-[Troubleshooting and logs](Troubleshooting-and-Logs).
-
-## Good to know
-
-- After headphones drop during a game, its sound moves to the speakers.
-- A game opening the microphone doesn't switch your headphones to call quality: music stays on the music codec.
-- Volume is shared by every output; Bluetooth headphones come up at the current volume (see
-  [Audio and EQ](Audio-and-EQ)).
+Still stuck? See [Troubleshooting and logs](Troubleshooting-and-Logs).

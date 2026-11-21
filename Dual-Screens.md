@@ -78,7 +78,7 @@ The bottom screen defaults to **Tint 3 pinker** and **Contrast 3 punchier**, cho
 
 ## Per-console and per-game screen settings
 
-A console or a single game can have its own refresh rate, brightness, warmth, tint and contrast for each screen, plus Ultra Black on the top. Set them in the game's or console's **Emulator options → Hardware overrides → Top screen / Bottom screen**, or while playing from the [in-game menu](In-Game-Menu#the-performance-tile)'s **Performance** tile. They last only while that game runs and never change your Settings values. See [Hardware Overrides](Hardware-Overrides).
+A console or a single game can have its own refresh rate, brightness, warmth, tint and contrast for each screen, plus Ultra Black on the top. Set them in the game's or console's **Emulator options → Hardware overrides → Top screen / Bottom screen**, or while playing from the [in-game menu](In-Game-Menu#performance)'s **Performance** tile. They last only while that game runs and never change your Settings values. See [Hardware Overrides](Hardware-Overrides).
 
 ## Burn-in protection and screens off
 
