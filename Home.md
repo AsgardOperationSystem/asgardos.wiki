@@ -19,8 +19,8 @@ Marks on these pages: ✅ works, ⚠️ works with a limit, 🧪 new and not yet
 
 | Page | What's in it |
 |---|---|
-| [Install from stock Android](Install-From-Android) | A Thor that still runs AYN's Android: back up, put OpenABL on it, go back to stock |
-| [Install](Install) | OpenABL, writing the SD card, installing to internal storage, updates, recovery |
+| [Install](Install) | From a stock Thor: OpenABL from Android, the SD card, internal storage, updates, recovery |
+| [Migrate from ROCKNIX](Migrate-From-ROCKNIX) | Already on ROCKNIX: what to keep, how to switch |
 | [First boot](First-Boot) | What happens on a fresh card, and the first things to set up |
 | [asgard.yml](Asgard-yml) | Your Wi-Fi, logins, keys and calibration in one file, outside the image |
 | [Network and remote access](Network-and-Remote-Access) | Wi-Fi, USB network, SSH, Samba, Syncthing, VPN |

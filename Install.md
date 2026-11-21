@@ -1,202 +1,206 @@
 # Installing Asgard OS
 
-> **Experimental.** Putting any Linux on a Thor means replacing its bootloader. If that goes wrong in both slots, the only way back is Qualcomm's emergency download mode
-> (EDL) with AYN's factory firmware, which Asgard can't give you. Read the whole page, and [Recovery](#recovery) in
-> particular, before you start.
+This guide takes a Thor as it comes from AYN, with Android, to Asgard running from an SD card. Android stays on the
+Thor and keeps working: you choose which one starts. Coming from ROCKNIX? See [Migrate from ROCKNIX](Migrate-From-ROCKNIX).
 
-<a href="images/install-steps.png"><img src="images/install-steps.png" width="900" alt="Install in four steps: get OpenABL, write the card, boot the card, optionally install to internal storage"></a>
+> **Read this first.** Asgard boots through [OpenABL](https://github.com/OpenHandheldCollective/OpenABL), an open boot
+> menu that replaces AYN's bootloader. If the bootloader ends up broken in both of its slots, the Thor shows nothing at
+> power-on and the only way back is Qualcomm's emergency download mode (EDL) with AYN's factory firmware. The scripts
+> below check every write and you keep a copy of AYN's bootloader, but the risk isn't zero. Read [Recovery](#recovery)
+> before you start.
+
+<a href="images/install-from-android-steps.png"><img src="images/install-from-android-steps.png" width="900" alt="Back up, copy off, flash OpenABL, hold Vol- at power-on, boot the card"></a>
 
 ## Which Thors
 
 | Model | Status |
 |---|---|
 | AYN Thor Pro (SM8550) | Supported. |
-| AYN Thor Base and Max (SM8550) | Untested. Same SoC, so expected to work. Please report what you find. |
-| AYN Thor Lite | **Not supported.** It's a different SoC (SM8250). |
+| AYN Thor Base and Max (SM8550) | Same chip, expected to work. Please report what you find. |
+| AYN Thor Lite | **Not supported.** It's a different chip (SM8250). |
 
 ## What you need
 
 - A microSD card (U3/V30), big enough for your games. It is wiped.
-- The image, `AsgardOS-SM8550.aarch64-<date>.img.gz`, and its `.sha256`, from the
+- A computer, to keep a backup and write the card.
+- The Asgard image, `AsgardOS-SM8550.aarch64-<date>.img.gz`, and its `.sha256`, from the
   [Releases page](https://github.com/AsgardOperationSystem/asgardos/releases).
-- A computer to write the card.
-- A backup of what you keep in Android: saves, emulator settings, and files on internal storage. Step 4 resets
-  Android's user data.
-
-## 1. Get OpenABL on the Thor
-
-Asgard boots through [OpenABL](https://github.com/OpenHandheldCollective/OpenABL), an open boot menu that replaces the
-Thor's bootloader. Asgard is made for OpenABL v1.2.
-
-- **You already run ROCKNIX on OpenABL:** nothing to do. Holding Vol- at power-on opens the OpenABL menu. Go to step 2.
-- **You run ROCKNIX's older bootloader** (not OpenABL): move to OpenABL first, with ROCKNIX's or OpenABL's
-  instructions.
-- **Your Thor is stock Android:** follow the steps below. Every detail, and how to go back to stock, is in
-  [Install from stock Android](Install-From-Android).
-
-<a href="images/install-from-android-steps.png"><img src="images/install-from-android-steps.png" width="900" alt="Back up, copy off, flash OpenABL, hold Vol- at power-on, boot the card"></a>
-
-### Get the files
-
-Open this page in **Chrome on the Thor** and tap each link. Chrome saves them in **Download**; if it asks, choose
-**Download**. Keep the names as they are.
+- These files in the Thor's **Download** folder. The easiest way: open this page in **Chrome on the Thor** and tap each
+  link; Chrome saves them in Download (if it asks, choose **Download**). Keep the names exactly as they are.
 
 | File | What it does |
 |---|---|
 | [abl-backup.sh](https://raw.githubusercontent.com/wiki/AsgardOperationSystem/asgardos/files/abl-backup.sh) | Copies AYN's bootloader into `Download/abl-backup`. Reads only. |
-| [abl-flash.sh](https://raw.githubusercontent.com/wiki/AsgardOperationSystem/asgardos/files/abl-flash.sh) | Writes OpenABL to both slots, checking each one. |
-| [abl-restore.sh](https://raw.githubusercontent.com/wiki/AsgardOperationSystem/asgardos/files/abl-restore.sh) | Puts your backup back, to return to stock. |
-| [abl_signed-SM8550.elf](https://github.com/OpenHandheldCollective/OpenABL/releases/download/v1.2/abl_signed-SM8550.elf) | OpenABL v1.2 for the Thor. |
+| [abl-flash.sh](https://raw.githubusercontent.com/wiki/AsgardOperationSystem/asgardos/files/abl-flash.sh) | Writes OpenABL to both bootloader slots, checking each one. |
+| [abl-check.sh](https://raw.githubusercontent.com/wiki/AsgardOperationSystem/asgardos/files/abl-check.sh) | Says what each slot holds. Reads only. |
+| [abl-restore.sh](https://raw.githubusercontent.com/wiki/AsgardOperationSystem/asgardos/files/abl-restore.sh) | Puts your backup back: AYN's bootloader again. |
+| [abl_signed-SM8550.elf](https://github.com/OpenHandheldCollective/OpenABL/releases/download/v1.2/abl_signed-SM8550.elf) | OpenABL v1.2 for the Thor. The flash script only accepts this exact file. |
 
-### Run a script as root
+No unlock and no root app: AYN's own settings run a script as root.
 
-AYN's settings run a script as root, no unlock needed. Same steps for every script:
+## How to run a script as root
 
-1. **Settings > Thor settings**.
+You'll do this for each script.
+
+1. Open **Settings** and scroll down to **Thor settings**.
 
    <a href="images/android-settings-thor.jpg"><img src="images/android-settings-thor.jpg" width="560" alt="Android Settings with Thor settings"></a>
 
-2. At the very bottom: **Run script as Root**.
+2. Scroll to the very bottom of Thor settings and tap **Run script as Root**.
 
    <a href="images/android-run-script-row.jpg"><img src="images/android-run-script-row.jpg" width="560" alt="Run script as Root at the bottom of Thor settings"></a>
 
-3. **Select a script**.
+3. AYN warns you to run only scripts you trust. Tap **Select a script**.
 
    <a href="images/android-run-script-warning.jpg"><img src="images/android-run-script-warning.jpg" width="560" alt="AYN's warning, with Select a script"></a>
 
-4. Tap the script in **Download**.
+4. The file picker opens in **Download**. Tap the script.
 
    <a href="images/android-script-picker.jpg"><img src="images/android-script-picker.jpg" width="560" alt="The scripts in Download"></a>
 
-5. Check the name, then **Run**. **Run script completed.** appears at the bottom.
+5. Check the name in the question, then tap **Run**. **Run script completed.** appears at the bottom.
 
    <a href="images/android-confirm-backup.jpg"><img src="images/android-confirm-backup.jpg" width="560" alt="You selected script abl-backup.sh, do you want to run it now?"></a>
 
-### Back up, then flash
+Each script writes its result to a text file in **Download**: open it with the **Files** app.
 
-1. Run **abl-backup.sh**. **Files > Download > abl-backup** now holds `abl_a.img` and `abl_b.img` (1 MB each).
+> Making the scripts yourself? AYN's runner reads one line at a time, at most 255 characters, and each line runs on
+> its own. Use the files as they are, with Unix line endings.
 
-   <a href="images/android-backup-folder.jpg"><img src="images/android-backup-folder.jpg" width="560" alt="The abl-backup folder in Files"></a>
+## 1. Back up the bootloader
 
-2. **Copy the `abl-backup` folder to your computer** (USB cable, **File transfer**) and keep a second copy. It's your
-   way back to stock, and the first thing anyone helping you will ask for.
-3. Run **abl-flash.sh**.
+Run **abl-backup.sh**. **Files > Download > abl-backup** then holds both bootloader slots (`abl_a.img`, `abl_b.img`,
+1 MB each), the parts that load them, and `sha256.txt`. `Download/abl-backup-result.txt` says **Backup done**.
 
-   <a href="images/android-confirm-flash.jpg"><img src="images/android-confirm-flash.jpg" width="560" alt="You selected script abl-flash.sh, do you want to run it now?"></a>
+<a href="images/android-backup-folder.jpg"><img src="images/android-backup-folder.jpg" width="560" alt="The abl-backup folder in Files"></a>
 
-4. Open **Download/abl-flash-result.txt**. `abl_a OK` and `abl_b OK`: done. Anything else: **don't restart**; run
-   **abl-restore.sh** and see [Install from stock Android](Install-From-Android#3-put-openabl-on-the-thor).
-5. Power off, then hold **Vol-** and press **Power**: the OpenABL menu opens. If it asks for a **Device model**,
-   choose the AYN Thor.
+## 2. Copy the backup off the Thor
 
-## 2. Write the card
+1. Connect the Thor to your computer with a USB-C cable. Pull down the notification shade, tap the USB notification and
+   choose **File transfer**.
+2. Copy the whole **Download/abl-backup** folder to the computer.
+3. On Linux or macOS, check it in that folder: `sha256sum -c sha256.txt` must say **OK** for every file.
+4. Keep a second copy somewhere else (a USB stick, cloud storage).
+
+Don't go on until both copies exist: this backup is your way back to AYN's bootloader, and the first thing anyone
+helping you will ask for.
+
+## 3. Put OpenABL on the Thor
+
+Run **abl-flash.sh**. Check the name before you tap **Run**.
+
+<a href="images/android-confirm-flash.jpg"><img src="images/android-confirm-flash.jpg" width="560" alt="You selected script abl-flash.sh, do you want to run it now?"></a>
+
+Then open **Download/abl-flash-result.txt**:
+
+| It says | What to do |
+|---|---|
+| `abl_a OK` and `abl_b OK` | Done: both slots hold OpenABL. Go on. |
+| Anything else | **Don't restart.** Run **abl-restore.sh**, check `abl-restore-result.txt` says OK twice, then look for the cause (usually a missing backup or a wrong `.elf`). |
+
+The script writes slot B first, reads it back, and only then writes slot A. Without the backup or the exact `.elf`, it
+writes nothing. 🧪 Going from stock straight to OpenABL with these scripts hasn't been done end to end yet; please
+[report](https://github.com/AsgardOperationSystem/asgardos/issues) how it went.
+
+## 4. Write the card
 
 1. Check the download: `sha256sum -c AsgardOS-SM8550.aarch64-<date>.img.gz.sha256`.
-2. Optional, but it saves typing on the Thor: put your Wi-Fi, SSH key and other personal settings on the image with
-   [asgard.yml](Asgard-yml). On a Linux PC,
+2. Optional, and it saves typing on the Thor: put your Wi-Fi, SSH key and other settings on the card with
+   [asgard.yml](Asgard-yml). Copy `asgard.yml` to the card's `ASGARDSD` partition after writing it, or on Linux run
    [`inject-config.sh`](https://github.com/AsgardOperationSystem/asgardos/blob/main/inject-config.sh)
-   `<image>.img.gz asgard.yml` writes `<image>-configured.img`. Write that file in the next step instead, and don't
-   share it: it holds your passwords. You can also copy `asgard.yml` to the card's FAT partition (`ASGARDSD`) after
-   writing it.
-3. Write the image to the card with a tool such as balenaEtcher, or
+   `<image>.img.gz asgard.yml` and write the `-configured.img` it makes (don't share that file: it holds your passwords).
+3. Write the image with a tool such as [balenaEtcher](https://etcher.balena.io/), or
    `gunzip -c AsgardOS-SM8550.aarch64-<date>.img.gz | sudo dd of=/dev/<card> bs=4M conv=fsync status=progress`.
    Check `<card>` twice: `dd` overwrites whatever disk you name.
 
-The card gets two partitions: `ASGARDSD` (FAT, the boot files) and `STORAGESD` (your settings, saves and games). An
-install on internal storage uses different names, `ASGARDOS` and `STORAGE`. That's on purpose: a card and an internal
-install can be on the same Thor, and each one boots its own partitions and never mounts the other's.
+The card gets two partitions: `ASGARDSD` (boot files) and `STORAGESD` (settings, saves and games).
 
-## 3. Boot from the card
-
-<a href="https://github.com/OpenHandheldCollective/OpenABL/blob/main/Docs/main-menu.png"><img src="https://github.com/OpenHandheldCollective/OpenABL/raw/main/Docs/main-menu.png" width="560" alt="The OpenABL menu (OpenABL documentation, GPL-3.0, shown on another handheld)"></a>
-
-*OpenABL's menu as pictured in OpenABL's own documentation (GPL-3.0), taken on a Retroid Pocket 5 with an older
-version: on the Thor, the right-hand panel shows the Thor's own chip (SM8550), memory and model.*
+## 5. Boot the card
 
 1. Put the card in the Thor while it's off.
-2. Hold **Vol-** while powering on to open the OpenABL menu.
-3. Set **Boot mode** to *Linux* and **Boot source** to *SD card* (or *Auto*, which tries internal storage first), then
-   boot.
+2. Hold **Vol-** and press **Power**: the OpenABL menu opens. **Vol+ / Vol-** move, **Power** selects. If it asks for a
+   **Device model**, choose the AYN Thor.
+3. Set **Boot source** to *SD card*, then **Start**.
 
-The first boot grows the card's storage partition to fill the card and restarts once on its own. See
-[First boot](First-Boot) for what happens and what to set up first.
+| At power-on | What happens |
+|---|---|
+| Nothing held | Boots the **Boot mode** (Linux by default) from the **Boot source**. With no Linux found, the menu opens and says why. |
+| **Vol-** | Opens the menu. |
+| **Vol+** | Boots Android. |
 
-To get back to Android, hold **Vol+** at power-on, or set Boot mode to *Android* in the same menu.
+Prefer Android when you just press Power? Set **Boot mode** to *Android*, and hold Vol- when you want the menu.
 
-> If your card doesn't boot, or boots the internal install instead of itself, report it.
-
-With *Auto*, a Thor that also has Asgard on internal storage boots that one first. Choose *SD card* to boot the card.
-
-### First things to do
+The first boot grows the card's storage to fill the card and restarts once by itself. See [First boot](First-Boot).
 
 <a href="images/home-consoles.jpg"><img src="images/home-consoles.jpg" width="440" alt="Asgard Home after the first boot"></a>
 <a href="images/settings-network.jpg"><img src="images/settings-network.jpg" width="440" alt="Settings > Hardware > Network: Wi-Fi, SSH, Samba"></a>
 
+### First things to do
+
 - **Change the root password.** It's `asgardos` out of the box, and SSH, Samba and Syncthing use it. Run
   `setrootpass <new password>` over SSH, or set it in [asgard.yml](Asgard-yml).
-- **Wi-Fi and SSH are off** on a fresh card. Turn them on in Settings, or with `asgard.yml`. See
-  [First boot](First-Boot).
+- **Wi-Fi and SSH are off** on a fresh card: turn them on in **Settings > Hardware > Network**. See
+  [Network and remote access](Network-and-Remote-Access).
 - **Gyro:** it needs files from the Thor's Android partitions that Asgard can't ship. See [Gyro](Gyro).
 
-## 4. Optional: install to internal storage
+## 6. Optional: install to internal storage
 
-Running from internal storage is faster to boot and update, and games load faster (see
-[Storage and files](Storage-and-Files)). It **resets Android's user data, like a factory reset**: apps, their data and
-internal-storage files. Android itself stays.
+Running from internal storage boots and loads games faster (see [Storage and files](Storage-and-Files)). It **resets
+Android's user data, like a factory reset**: apps, their data and internal-storage files. Android itself stays. Back
+up what you keep in Android first.
 
-1. Boot Asgard from the card (step 3). `installtointernal` refuses to run from an internal install.
+1. Boot Asgard from the card.
 2. Over SSH, run `installtointernal`. In a non-interactive shell, run `. /etc/profile` first.
-3. Answer its prompts: how much space Android's user data keeps (it needs at least 8 GB spare), and whether to copy
-   the card's `/storage` (settings and saves, not ROMs).
-4. Power off, take the card out, and boot. Set Boot source to *Internal* or *Auto* in the OpenABL menu.
+3. Answer its prompts: how much space Android keeps (at least 8 GB spare), and whether to copy the card's `/storage`
+   (settings and saves, not ROMs).
+4. Power off, take the card out, and boot. Set **Boot source** to *Internal* or *Auto* in the OpenABL menu.
 
-The internal install gets its own partitions, `ASGARDOS` and `STORAGE`, and its boot entry is pointed at them. The
-card stays a separate system you can boot from the OpenABL menu.
-
-If Linux is already on internal storage, `installtointernal` asks before it wipes those partitions, and whether to keep
-Android's user data as it is.
+The internal install uses its own partitions, `ASGARDOS` and `STORAGE`, so the card stays a separate system you can
+still boot. With *Auto*, internal storage is tried first.
 
 ## Updating
 
 <a href="images/settings-about.jpg"><img src="images/settings-about.jpg" width="560" alt="Settings > About, where Install update appears"></a>
 
-1. Download the update, `AsgardOS-SM8550.aarch64-<date>.tar` with its `.sha256`, from the
+1. Download the update, `AsgardOS-SM8550.aarch64-<date>.tar` and its `.sha256`, from the
    [Releases page](https://github.com/AsgardOperationSystem/asgardos/releases).
-2. Copy both to the Samba share `update` (`/storage/.update`). Samba is off by default: turn it on in Settings >
-   Hardware > Network > **Samba** (see [Network and remote access](Network-and-Remote-Access)). Over SSH, `scp` to
-   `/storage/.update/` works too.
-3. Reboot, or open Settings > About and choose **Install update**. It asks first, then restarts.
+2. Copy both to the Samba share `update` (`/storage/.update`), or `scp` them there. Samba is off by default: turn it on
+   in **Settings > Hardware > Network > Samba**.
+3. Restart, or open **Settings > About** and choose **Install update**. It asks first, then restarts.
 
-The update installs on the next boot and keeps your saves, ROMs and settings. A card stays a card and an internal
-install stays internal: an update keeps the partitions each one already boots from. An update never writes the
+An update keeps your saves, ROMs and settings, stays where it was installed (card or internal), and never writes the
 bootloader.
 
 ## Recovery
 
 From mildest to worst:
 
-1. **Asgard doesn't start, or you want Android:** hold Vol- at power-on for the OpenABL menu. Switch Boot mode to
-   *Android*, change Boot source, or try **Boot other slot**.
-2. **Remove Asgard from internal storage:** OpenABL's menu has **Uninstall CFW**. Read its confirmation screens
-   carefully: OpenABL's notes say it also wipes Android's data.
-3. **Put the stock bootloader back:** write your stock `abl_a`/`abl_b` backup from step 1 back to both slots, using the
-   same tool you flashed with (as root from Android, or with `fastboot flash`). Without that backup, use AYN's
-   firmware (next item).
+1. **Asgard doesn't start, or you want Android:** hold **Vol+** at power-on for Android, or **Vol-** for the OpenABL
+   menu (change Boot mode or Boot source, or try **Boot other slot**).
+2. **Remove Asgard from internal storage:** the OpenABL menu's **Uninstall CFW**. It also **wipes Android's data**,
+   after asking twice.
+3. **Back to AYN's bootloader:** boot Android (Vol+), make sure **Download/abl-backup** holds your backup, and run
+   **abl-restore.sh**. It checks each image against `sha256.txt` before writing it. **Download/abl-restore-result.txt**
+   must say `abl_a OK` and `abl_b OK`; anything else, don't restart and ask for help with your backup at hand.
+   **abl-check.sh** says at any time what's in the slots (`OpenABL` or `other`).
 4. **Nothing reaches a menu** (bad bootloader in both slots): only Qualcomm's emergency download mode (EDL, USB ID
    `05c6:9008`) can recover the Thor, with AYN's factory firmware (a QFIL "flat build") and a tool such as
    [qdl](https://github.com/linux-msm/qdl) or [bkerler/edl](https://github.com/bkerler/edl). Asgard can't distribute
-   AYN's firmware. Ask AYN support for it.
+   AYN's firmware: ask AYN support for it.
+
+**Android system updates** can put AYN's bootloader back. If the OpenABL menu stops appearing after one, back up again
+(rename the old `abl-backup` folder first so you keep it) and run abl-flash.sh again.
 
 ### `updateabl`
 
-Asgard ships `updateabl` to rewrite OpenABL from a running Asgard. You don't need it to install. It runs only on a
-Thor, checks the image's checksum, backs up both slots to `/storage/.config/asgard/abl-backup/` (copy that folder off
-the Thor), asks you to type `flash`, then writes and verifies one slot at a time
-([SPEC UPD-6](https://github.com/AsgardOperationSystem/asgardos/blob/main/SPEC.md)). Use it only when a release note
-tells you to.
+Asgard ships `updateabl` to rewrite OpenABL from a running Asgard; you don't need it to install. It runs only on a Thor,
+checks the image's checksum, backs up both slots to `/storage/.config/asgard/abl-backup/` (copy that folder off the
+Thor), asks you to type `flash`, then writes and verifies one slot at a time. Use it only when a release note tells you
+to.
 
 ## Reporting a problem
 
-Say which Thor model you have, which image date, how you installed OpenABL, and whether Asgard runs from the card or
-from internal storage. Include `/storage/.config/thor/` (event log and crash reports) if it boots. See
-[Troubleshooting and logs](Troubleshooting-and-Logs).
+Say which Thor model you have, which image date, and whether Asgard runs from the card or from internal storage.
+Include `/storage/.config/thor/` (event log and crash reports) if it boots. See
+[Troubleshooting and logs](Troubleshooting-and-Logs). More on OpenABL itself:
+[its wiki](https://github.com/OpenHandheldCollective/OpenABL/wiki).

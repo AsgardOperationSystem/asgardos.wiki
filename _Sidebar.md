@@ -1,8 +1,8 @@
 **[Asgard OS wiki](Home)**
 
 **Getting started**
-- [Install from stock Android](Install-From-Android)
 - [Install](Install)
+- [Migrate from ROCKNIX](Migrate-From-ROCKNIX)
 - [First boot](First-Boot)
 - [asgard.yml](Asgard-yml)
 - [Network and remote access](Network-and-Remote-Access)
