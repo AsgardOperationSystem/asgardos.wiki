@@ -8,6 +8,7 @@ Close the lid and come back to the same moment in your game. Or keep something r
 | **Screens off, keep running** | A per-game setting | Keeps running | Much more than sleep |
 | **Screens off now** | **X** in Home | — | Saves the screens' share |
 | **Screens off after** | No input for a while | Keeps running | Saves the screens' share |
+| **Standby** | Lid or power button while downloading or scraping | Paused | Wi-Fi's share, until it's done and sleeps |
 
 ## Sleep and wake
 
@@ -18,6 +19,26 @@ Close the lid and come back to the same moment in your game. Or keep something r
 
 A game stays paused through the sleep and doesn't "catch up" the time away. With the lid shut it stays paused through
 any wake (a charger plugged in, say), and the Thor goes back to sleep after about 15 seconds.
+
+## Downloads and scrapes finish first
+
+> **New, 🧪:** host-tested, not yet checked on a Thor.
+
+If the Thor is downloading an update or scraping (Scrape this game, Scrape missing, or the
+[Library Manager](Library-Manager)) when you close the lid or press the power button, it doesn't sleep yet. It goes
+into a **standby**:
+
+- the game pauses, and the screens, touch and stick lights go off, as for sleep;
+- Wi-Fi and storage stay on, whatever **Wi-Fi while screens off** says, and the CPU slows down;
+- when the last download or scrape is done, the Thor sleeps as usual.
+
+Open the lid or press the power button to end the standby early: everything comes back, and the work carries on.
+
+- The power LED doesn't turn blue until the Thor really sleeps.
+- At 15 % battery, off the charger, the Thor sleeps anyway. What was left carries on after it wakes on the charger.
+- With no internet, scraping pauses instead of failing every game, and the Thor sleeps at once. It tries again after the
+  next wake.
+- Settings > Power > Sleep and the power menu's Sleep work the same way.
 
 ## What the power button does
 

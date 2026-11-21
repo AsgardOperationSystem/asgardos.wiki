@@ -12,6 +12,7 @@
 **Using Asgard**
 - [Home screen](Home-Screen)
 - [Library and games](Library-and-Games)
+- [Library Manager](Library-Manager)
 - [In-game menu](In-Game-Menu)
 - [Thor Panel](Thor-Panel)
 - [Dual screens](Dual-Screens)

@@ -33,6 +33,7 @@ Marks on these pages: ✅ works, ⚠️ works with a limit, 🧪 new and not yet
 |---|---|
 | [Home screen](Home-Screen) | Asgard Home: tabs, buttons, reordering, swapping screens |
 | [Library and games](Library-and-Games) | Adding games, systems, scraping art, the game menu |
+| [Library Manager](Library-Manager) | Upload, rename, delete and scrape games from a browser |
 | [In-game menu](In-Game-Menu) | Save, load, screenshot, quit, performance and sound while playing |
 | [Thor Panel](Thor-Panel) | The AYN button: quick toggles, fan, volume and brightness |
 | [Dual screens](Dual-Screens) | How both screens are used, DS and 3DS, per-screen colour and refresh rate |

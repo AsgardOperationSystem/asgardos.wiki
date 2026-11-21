@@ -6,7 +6,7 @@ Asgard Home builds your library from the game files on the Thor. Each console ha
 
 <a href="images/home-games.jpg"><img src="images/home-games.jpg" width="560" alt="A console's games, with scraped box art"></a>
 
-1. Copy each game into its console's folder under `/storage/roms/` (for example `/storage/roms/gba/` or `/storage/roms/switch/`). See [Storage and Files](Storage-and-Files) for ways to copy files: Samba over the network, a USB connection, or the Files tool on the Thor.
+1. Copy each game into its console's folder under `/storage/roms/` (for example `/storage/roms/gba/` or `/storage/roms/switch/`). See [Storage and Files](Storage-and-Files) for ways to copy files: Samba over the network, a USB connection, or the Files tool on the Thor. Or use the [Library Manager](Library-Manager) from a browser, which finds the folder for you.
 2. If the game doesn't show up, open **Settings → Library → Rescan library**.
 
 With an SD card in, the games folder is on the card. **Settings → Hardware → Storage** shows where it is (the **Games** row).
@@ -55,7 +55,10 @@ Good to know about scraping:
 - libretro matches by name, so a file named like the official release (for example `My Game (USA).gba`) finds art more often.
 - **ScreenScraper** is used only when a developer ID and password are set. The image doesn't include one. You can ask ScreenScraper for your own on their forum and put it in [asgard.yml](Asgard-yml) under `screenscraper:` (`devid`, `devpassword`, and optionally your `username` and `password`, which raise your daily limit). **Settings → General → Profile** shows whether it's set. There's no Settings row to type it in.
 - With no description scraped, the details view says "No description scraped for this game."
-- Scraping is one game at a time. There's no "scrape all" yet.
+- **Settings → Library → Scrape missing** scrapes every game without a cover, one at a time, in the background. Its row
+  shows how far it got; A again stops it. Scraping finishes before the Thor sleeps
+  ([Sleep and screens off](Sleep-and-Screens-Off#downloads-and-scrapes-finish-first)).
+- From a computer or phone, the [Library Manager](Library-Manager) uploads, renames, deletes and scrapes games.
 
 ### Using art you already have
 

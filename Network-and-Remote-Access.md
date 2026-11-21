@@ -3,7 +3,8 @@
 Asgard can join Wi-Fi, talk to a PC over the USB cable, and run a few services so you can reach the Thor from
 elsewhere: SSH for a shell, Samba for file shares, Syncthing to keep folders in sync, and three VPNs (Tailscale,
 ZeroTier, WireGuard) to reach it away from home. Everything here is in Settings > **Hardware** > **Network**, and
-everything is off on a fresh install. Bluetooth is on the same page: see [Bluetooth](Bluetooth).
+everything is off on a fresh install except the [Library Manager](Library-Manager), which needs a code from the Thor's
+screen before it lets a browser in. Bluetooth is on the same page: see [Bluetooth](Bluetooth).
 
 ## The Network page
 
@@ -18,6 +19,7 @@ everything is off on a fresh install. Bluetooth is on the same page: see [Blueto
 | **SSH** | Remote shell |
 | **Samba** | Windows-style file shares on your network |
 | **Syncthing** | Keeps folders in sync with your other devices |
+| **Library Manager** | Manage your games from a browser ([Library Manager](Library-Manager)). On by default |
 | **Tailscale**, **ZeroTier**, **WireGuard** | VPNs |
 
 ## How to connect to Wi-Fi
