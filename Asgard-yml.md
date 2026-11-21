@@ -52,10 +52,10 @@ Three ways to get it there:
   [`inject-config.sh`](https://github.com/AsgardOperationSystem/asgardos/blob/main/inject-config.sh):
 
   ```
-  ./inject-config.sh AsgardOS-SM8550.aarch64-<date>.img.gz asgard.yml
+  ./inject-config.sh AsgardOS-SM8550.aarch64-<version>.img.gz asgard.yml
   ```
 
-  It writes `AsgardOS-SM8550.aarch64-<date>-configured.img` next to the image (it needs `sfdisk`, `mcopy` from
+  It writes `AsgardOS-SM8550.aarch64-<version>-configured.img` next to the image (it needs `sfdisk`, `mcopy` from
   mtools, and `python3`). Write that file to the card instead of the `.img.gz`. It holds your passwords: don't share
   it.
 - **On a running Thor**, put it in `/storage/.config/asgard/` through the Samba `config` share, SSH or the Files tool.

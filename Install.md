@@ -23,8 +23,8 @@ Thor and keeps working: you choose which one starts. Coming from ROCKNIX? See [M
 
 - A microSD card (U3/V30), big enough for your games. It is wiped.
 - A computer, to keep a backup and write the card.
-- The Asgard image, `AsgardOS-SM8550.aarch64-<date>.img.gz`, and its `.sha256`, from the
-  [Releases page](https://github.com/AsgardOperationSystem/asgardos/releases).
+- The Asgard image, `AsgardOS-SM8550.aarch64-<version>.img.gz` (for example `…-0.0.1.img.gz`), and its `.sha256`,
+  from the [Releases page](https://github.com/AsgardOperationSystem/asgardos/releases).
 - These files in the Thor's **Download** folder. The easiest way: open this page in **Chrome on the Thor** and tap each
   link; Chrome saves them in Download (if it asks, choose **Download**). Keep the names exactly as they are.
 
@@ -104,13 +104,13 @@ writes nothing. 🧪 Going from stock straight to OpenABL with these scripts has
 
 ## 4. Write the card
 
-1. Check the download: `sha256sum -c AsgardOS-SM8550.aarch64-<date>.img.gz.sha256`.
+1. Check the download: `sha256sum -c AsgardOS-SM8550.aarch64-<version>.img.gz.sha256`.
 2. Optional, and it saves typing on the Thor: put your Wi-Fi, SSH key and other settings on the card with
    [asgard.yml](Asgard-yml). Copy `asgard.yml` to the card's `ASGARDSD` partition after writing it, or on Linux run
    [`inject-config.sh`](https://github.com/AsgardOperationSystem/asgardos/blob/main/inject-config.sh)
    `<image>.img.gz asgard.yml` and write the `-configured.img` it makes (don't share that file: it holds your passwords).
 3. Write the image with a tool such as [balenaEtcher](https://etcher.balena.io/), or
-   `gunzip -c AsgardOS-SM8550.aarch64-<date>.img.gz | sudo dd of=/dev/<card> bs=4M conv=fsync status=progress`.
+   `gunzip -c AsgardOS-SM8550.aarch64-<version>.img.gz | sudo dd of=/dev/<card> bs=4M conv=fsync status=progress`.
    Check `<card>` twice: `dd` overwrites whatever disk you name.
 
 The card gets two partitions: `ASGARDSD` (boot files) and `STORAGESD` (settings, saves and games).
@@ -172,7 +172,7 @@ still boot. With *Auto*, internal storage is tried first.
 
 <a href="images/settings-about.jpg"><img src="images/settings-about.jpg" width="560" alt="Settings > About, where Install update appears"></a>
 
-1. Download the update, `AsgardOS-SM8550.aarch64-<date>.tar` and its `.sha256`, from the
+1. Download the update, `AsgardOS-SM8550.aarch64-<version>.tar` and its `.sha256`, from the
    [Releases page](https://github.com/AsgardOperationSystem/asgardos/releases).
 2. Copy both to the Samba share `update` (`/storage/.update`), or `scp` them there. Samba is off by default: turn it on
    in **Settings > Hardware > Network > Samba**.
