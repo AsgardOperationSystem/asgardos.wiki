@@ -23,8 +23,8 @@ Thor and keeps working: you choose which one starts. Coming from ROCKNIX? See [M
 
 - A microSD card (U3/V30), big enough for your games. It is wiped.
 - A computer, to keep a backup and write the card.
-- The Asgard image and its checksum. The latest: **[AsgardOS-SM8550.aarch64-0.0.11.img.gz](https://github.com/AsgardOperationSystem/asgardos/releases/download/v0.0.11/AsgardOS-SM8550.aarch64-0.0.11.img.gz)** and
-  [its .sha256](https://github.com/AsgardOperationSystem/asgardos/releases/download/v0.0.11/AsgardOS-SM8550.aarch64-0.0.11.img.gz.sha256). Older ones are on the [Releases page](https://github.com/AsgardOperationSystem/asgardos/releases).
+- The Asgard image and its checksum. The latest: **[AsgardOS-SM8550.aarch64-0.0.12.img.gz](https://github.com/AsgardOperationSystem/asgardos/releases/download/v0.0.12/AsgardOS-SM8550.aarch64-0.0.12.img.gz)** and
+  [its .sha256](https://github.com/AsgardOperationSystem/asgardos/releases/download/v0.0.12/AsgardOS-SM8550.aarch64-0.0.12.img.gz.sha256). Older ones are on the [Releases page](https://github.com/AsgardOperationSystem/asgardos/releases).
 - These files in the Thor's **Download** folder. The easiest way: open this page in **Chrome on the Thor** and tap each
   link; Chrome saves them in Download (if it asks, choose **Download**). Keep the names exactly as they are.
 
